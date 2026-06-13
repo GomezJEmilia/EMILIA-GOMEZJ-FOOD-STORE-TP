@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/src/styles/style.css">
+    <title>Food Store</title>
+
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__left">
+                <h1 class="nav__logo"> Food Store</h1>
+            </div>
+
+            <ul class="nav__list">
+                <li class="nav__item"><a class="nav__link" href="#">Inicio</a></li>
+                <li class="nav__item"><a class="nav__link" href="#">Mis pedidos</a></li>
+                <li class="nav__item">
+                    <a class="nav__link nav__cart" href="/src/pages/cart/cart.html">
+                        Carrito <span id="cart-count" class="nav__badge">0</span>
+                    </a>
+                </li>
+                <li class="nav__item">
+                    <span id="nav-user">Usuario</span>
+                </li>
+            </ul>
+
+            <div class="nav__right">
+                <button id="logoutButton" class="button button--primary">
+                    Cerrar sesión
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="layout">
+        <aside class="sidebar">
+            <h2 class="sidebar__title">Categorías</h2>
+            <ul id="lista-categorias" class="sidebar__list"></ul>
+        </aside>
+
+        <section class="content">
+            <form class="search">
+                <input id="buscador" class="search__input" type="text" placeholder="&#x1F50D; Buscar producto..." />
+            </form>
+
+            <h2 class="content__title">Productos Destacados</h2>
+            <div id="contenedor-productos" class="product-grid"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="footer__text">&copy; 2026 Food Store</p>
+        <p>Trabajo Parcial - Programación III</p>
+        <p>Desarrollado por Emilia Gómez Juárez</p>
+    </footer>
+
+    <script type="module" src="/src/pages/client/home/home.ts"></script>
+</body>
+
+</html>

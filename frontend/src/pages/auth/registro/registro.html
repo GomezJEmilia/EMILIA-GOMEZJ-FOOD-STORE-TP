@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/src/styles/style.css">
+    <title>Registro</title>
+</head>
+
+<body>
+    <div class="container">
+
+        <form id="form-registro" class="formulario card">
+
+            <h1 class="titulo">food store</h1>
+            <h2 class="subtitulo">Crea tu cuenta</h2>
+
+            <div class="formulario__grupo">
+                <label for="nombre" class="formulario__label">Nombre</label>
+                <input type="text" id="nombre" name="nombre" class="formulario__input" placeholder="Ingrese su nombre completo"
+                    required>
+            </div>
+
+
+            <div class="formulario__grupo">
+                <label for="email" class="formulario__label">Email</label>
+                <input type="email" id="email" name="email" class="formulario__input" placeholder="ejemplo@email.com"
+                    required>
+            </div>
+
+            <div class="formulario__grupo">
+                <label for="password" class="formulario__label">Contraseña</label>
+                <input type="password" id="password" name="password" class="formulario__input"
+                    placeholder="Mínimo 8 caracteres" required minlength="8">
+            </div>
+
+            <button type="submit" class="button button--primary">
+                CREAR CUENTA
+            </button>
+
+        </form>
+
+    </div>
+    <script type="module" src="/src/pages/auth/registro/registro.ts"></script>
+</body>
+
+</html>

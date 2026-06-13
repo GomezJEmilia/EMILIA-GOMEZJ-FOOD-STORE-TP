@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle Producto</title>
+
+    <link rel="stylesheet" href="/src/styles/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="nav">
+
+            <div class="nav__left">
+                <h1 class="nav__logo">Food Store</h1>
+            </div>
+
+            <ul class="nav__list">
+                <li><a class="nav__link" href="../home/home.html">Inicio</a></li>
+                <li><a class="nav__link" href="#">Mis Pedidos</a></li>
+                <li>
+                    <a class="nav__link" href="/src/pages/cart/cart.html">
+                        Carrito
+                        <span id="cart-count" class="nav__badge">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <button id="logoutButton" class="button button--primary">
+                Cerrar Sesión
+            </button>
+
+        </nav>
+    </header>
+
+    <main class="detalle">
+
+        <div class="detalle__imagen">
+            <img id="producto-imagen" src="" alt="">
+        </div>
+
+        <div class="detalle__info">
+
+            <h1 id="producto-nombre"></h1>
+
+            <p id="producto-precio" class="detalle__precio"></p>
+
+            <span id="producto-disponible" class="detalle__stock"></span>
+
+            <p id="producto-descripcion" class="detalle__descripcion"></p>
+
+            <div class="detalle__cantidad">
+
+                <button id="btn-restar">-</button>
+
+                <span id="cantidad">1</span>
+
+                <button id="btn-sumar">+</button>
+
+            </div>
+
+            <div class="detalle__acciones">
+
+                <button
+                    id="btn-agregar"
+                    class="button button--primary">
+                    Agregar al carrito
+                </button>
+
+                <a
+                    href="../home/home.html"
+                    class="button button--secondary">
+                    Volver
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script type="module" src="./detalleProducto.ts"></script>
+
+</body>
+
+</html>

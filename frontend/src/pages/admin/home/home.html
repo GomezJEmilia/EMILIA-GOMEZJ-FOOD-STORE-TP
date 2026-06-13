@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Food Store</title>
+</head>
+
+<body>
+    <section>
+        <h2>Gestión de productos</h2>
+        <button>+ Nuevo producto</button>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Imagen</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td><img src="/Assets/hamburguesa.jpg" alt="Hamburguesa onion"></td>
+                    <td>Hamburguesa onion</td>
+                    <td>Hamburguesas</td>
+                    <td>$15500</td>
+                    <td>18</td>
+                    <td><a href="">Editar</a> / <a href="">Eliminar</a></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td><img src="/Assets/pizza.jpg" alt="Pizza Margarita"></td>
+                    <td>Pizza Margarita</td>
+                    <td>Pizzas</td>
+                    <td>$18000</td>
+                    <td>13</td>
+                    <td><a href="">Editar</a> / <a href="">Eliminar</a></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><img src="/Assets/papas con chedar.jpg" alt="Papas con cheddar"></td>
+                    <td>Papas con cheddar</td>
+                    <td>Papas fritas</td>
+                    <td>$10650</td>
+                    <td>20</td>
+                    <td><a href="">Editar</a> / <a href="">Eliminar</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    <hr>
+    <section>
+        <details open="open">
+            <hr>
+            <summary>Agregar producto rápido</summary>
+            <form action="" method="">
+                <label for="nombre_producto_nuevo">Nombre del producto: <br></label>
+                <input type="text" id="nombre_producto_nuevo" placeholder="Ej.'Lomo completo'" required>
+                <br>
+
+                <label for="precio_prod_nuevo">Precio: <br></label>
+                <input type="number" id="precio_prod_nuevo" placeholder="Ej.'$9000'" required>
+                <br>
+
+                <label for="stock_producto_nuevo">Stock inicial: <br></label>
+                <input type="number" id="stock_producto_nuevo" placeholder="Ej.'100'" required>
+                <br>
+
+                <label for="categroria_prod_nuevo">Categoría: <br></label>
+                <select name="categoria" id="categroria_prod_nuevo">
+                    <option value="Seleccione">Seleccione una opción</option>
+                    <option value="Hamburguesas">Hamburguesas</option>
+                    <option value="Empanadas">Empanadas</option>
+                    <option value="Pizzas">Pizzas</option>
+                </select>
+                <br>
+
+                <label for="descripcion_prod_nuevo">Descripción: <br></label>
+                <textarea name="descripcion" id="descripcion_prod_nuevo" cols="30"
+                    rows="3">Ingrese los ingredientes...</textarea>
+                <br>
+
+                <button type="submit">Guardar producto</button>
+            </form>
+        </details>
+    </section>
+    <hr>
+    <button id="logoutButton">Logout</button>
+    <script type="module" src="./home.ts"></script>
+</body>
+
+
+</html>

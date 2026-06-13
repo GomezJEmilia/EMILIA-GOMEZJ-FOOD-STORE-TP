@@ -1,0 +1,21 @@
+# IntelliJ
+.idea/
+
+# VSCode opcional
+.vscode/
+
+# Backend
+backend/build/
+backend/bin/
+backend/.gradle/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
