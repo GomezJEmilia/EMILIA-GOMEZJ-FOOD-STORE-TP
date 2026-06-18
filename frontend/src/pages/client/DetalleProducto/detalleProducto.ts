@@ -1,5 +1,6 @@
 import { obtenerProductoPorId } from "../../../services/producto.service";
 import type { Product } from "../../../types/Product";
+import { getCurrentUser } from "../../../utils/auth";
 import { addToCart, getCartTotalQuantity } from "../../../utils/cart";
 import { getProductImageSrc } from "../../../utils/productImages";
 
@@ -48,6 +49,20 @@ const updateCartBadge = () => {
     if (cartCount) {
         cartCount.textContent = getCartTotalQuantity().toString();
     }
+};
+
+const renderAdminReturnLink = () => {
+    const user = getCurrentUser();
+    const navList = document.querySelector(".nav__list");
+
+    if (user?.rol !== "admin" || !navList || document.getElementById("admin-return-link")) {
+        return;
+    }
+
+    const item = document.createElement("li");
+    item.id = "admin-return-link";
+    item.innerHTML = `<a class="nav__link" href="../../admin/home/home.html">Volver al panel admin</a>`;
+    navList.appendChild(item);
 };
 
 const setStatus = (message: string, type: FeedbackType = "neutral") => {
@@ -135,4 +150,5 @@ btnAgregar.addEventListener("click", () => {
 });
 
 updateCartBadge();
+renderAdminReturnLink();
 cargarProducto();

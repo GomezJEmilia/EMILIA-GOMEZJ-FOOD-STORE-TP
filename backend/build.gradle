@@ -1,5 +1,6 @@
 plugins {
 	id 'java'
+	id 'jacoco'
 	id 'org.springframework.boot' version '3.4.12'
 	id 'io.spring.dependency-management' version '1.1.7'
 }
@@ -35,4 +36,56 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+def asciiTestClasspathDir =
+		file("${System.getProperty('java.io.tmpdir')}/foodstore-backend-test-classpath")
+
+tasks.register('prepareAsciiTestClasspath', Sync) {
+	into asciiTestClasspathDir
+	from(sourceSets.main.output) {
+		into 'main'
+	}
+	from(sourceSets.test.output) {
+		into 'test'
+	}
+}
+
+tasks.named('test') {
+	dependsOn tasks.named('prepareAsciiTestClasspath')
+
+	// Windows Java argfiles can misread accents in long classpaths.
+	testClassesDirs = files(new File(asciiTestClasspathDir, 'test'))
+	classpath =
+			files(
+					new File(asciiTestClasspathDir, 'test'),
+					new File(asciiTestClasspathDir, 'main')
+			) + configurations.testRuntimeClasspath
+}
+
+jacoco {
+	toolVersion = '0.8.12'
+}
+
+tasks.named('jacocoTestReport') {
+	dependsOn test
+
+	reports {
+		xml.required = true
+		html.required = true
+	}
+}
+
+tasks.named('jacocoTestCoverageVerification') {
+	dependsOn test
+
+	violationRules {
+		rule {
+			limit {
+				counter = 'LINE'
+				value = 'COVEREDRATIO'
+				minimum = 0.80
+			}
+		}
+	}
 }

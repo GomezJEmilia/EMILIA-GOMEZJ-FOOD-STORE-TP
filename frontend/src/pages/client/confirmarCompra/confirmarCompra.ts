@@ -93,9 +93,10 @@ confirmarButton?.addEventListener("click", async () => {
     clearCart();
     window.location.href = "../compraExitosa/compraExitosa.html";
   } catch (error) {
-    const message = error instanceof Error
-      ? error.message
-      : "No se pudo confirmar la compra";
+    const detalle = error instanceof Error ? error.message : "";
+    const message = detalle
+      ? `No pudimos finalizar la compra. Revisá la disponibilidad de los productos del carrito. ${detalle}`
+      : "No pudimos finalizar la compra. Revisá la disponibilidad de los productos del carrito.";
 
     showStatus(message);
     confirmarButton.disabled = false;

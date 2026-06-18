@@ -1,168 +1,302 @@
-# TASK: Agregar control de disponibilidad en Admin Productos
+# TASK: Tests unitarios e integración del backend
 
 ## Objetivo
 
-Permitir que el administrador pueda crear y editar productos indicando explícitamente si están disponibles o no para la venta.
+Agregar una suite de tests backend que cubra los flujos principales del TPI Food Store, incluyendo tests unitarios de services, tests de integración de endpoints y reporte de cobertura.
 
-La task debe conectar el campo `disponible` del producto con el formulario del panel admin, usando cambios mínimos y sin alterar endpoints existentes.
+La task debe ser backend-only.
 
 ---
 
 ## Contexto
 
-El proyecto FoodStore ya tiene:
+La consigna del TPI incluye como condición de completado:
 
-* Backend Java 21 + Spring Boot 3.4.12.
-* Frontend Vite + TypeScript + HTML + CSS.
-* CRUD admin de productos.
-* Campo `disponible` en la entidad Producto.
-* `ProductoDto` ya expone `disponible`.
-* El checkout ya rechaza productos con `disponible = false`.
-* El detalle de producto ya bloquea agregar al carrito si `disponible = false`.
-* El frontend principal ya puede leer la disponibilidad real desde backend.
+* tests unitarios;
+* tests de integración para endpoints;
+* que todos los tests pasen exitosamente;
+* cobertura esperada >= 80%.
+
+El backend ya está funcionalmente avanzado y no se deben agregar nuevas funcionalidades. Esta task busca validar lo existente.
 
 ---
 
-## Problema a resolver
+## Objetivo práctico
 
-Actualmente el backend respeta `producto.disponible`, pero el panel admin no parece exponer un control visible para editar ese campo.
+Implementar una suite de tests realista y defendible para entrega, priorizando:
 
-Eso obliga a probar `disponible = false` desde Swagger/Postman, lo cual no es ideal para una entrega navegable.
-
-La consigna espera que la gestión de productos permita marcar un producto como disponible/no disponible.
+1. reglas de negocio críticas;
+2. endpoints principales;
+3. validaciones;
+4. soft delete;
+5. login/registro;
+6. checkout, stock y disponibilidad.
 
 ---
 
-## Alcance principal
+## Alcance permitido
 
-Revisar y ajustar la pantalla admin de productos.
+Backend solamente.
 
 Archivos probables:
 
-* `frontend/src/pages/admin/productos/productos.ts`
-* `frontend/src/pages/admin/productos/productos.html`, si existe
-* `frontend/src/services/producto.service.ts`
-* Tipos/interfaces de producto si están separados
+* `backend/build.gradle`
+* `backend/src/test/java/...`
+* `backend/src/test/resources/application-test.properties`, si hace falta
+* clases de test nuevas para services
+* clases de test nuevas para controllers/endpoints
 
-Codex debe analizar la estructura real antes de modificar.
-
----
-
-## Comportamiento esperado
-
-### Crear producto
-
-El formulario admin debe permitir indicar:
-
-* producto disponible: sí/no
-
-Si el admin no toca el campo, usar un valor seguro y predecible:
-
-* preferencia: `disponible = true` para productos nuevos con stock mayor a 0;
-* si stock es 0, debe quedar `disponible = false`.
-
----
-
-### Editar producto
-
-Al editar un producto existente:
-
-* el formulario debe cargar el valor actual de `disponible`;
-* si el producto está no disponible, el checkbox debe aparecer desmarcado;
-* si el producto está disponible, el checkbox debe aparecer marcado;
-* al guardar, debe enviarse el valor actualizado al backend.
-
----
-
-### Regla con stock 0
-
-Mantener la regla ya definida:
-
-* si `stock <= 0`, el producto debe quedar como `disponible = false`.
-
-No permitir que el frontend fuerce visualmente `disponible = true` con stock 0 si el backend lo va a corregir.
-
----
-
-## Backend
-
-Prioridad: no tocar backend.
-
-Solo revisar si:
-
-* `ProductoCreate` acepta `disponible`;
-* `ProductoEdit` acepta `disponible`;
-* `ProductoService` ya lo respeta.
-
-Si el backend ya está preparado, no modificarlo.
-
-Si falta soporte real para recibir `disponible` en create/edit, Codex debe informarlo primero y esperar confirmación antes de tocar backend.
+Se permite agregar configuración de JaCoCo en Gradle para reporte de cobertura.
 
 ---
 
 ## Fuera de alcance
 
-No implementar en esta task:
+No modificar frontend.
 
-* Cambios de endpoints.
-* Cambios de rutas.
-* Cambios de checkout.
-* Cambios de carrito.
-* Cambios de login.
-* Cambios de roles.
-* Cambios de CORS.
-* Cambios de BCrypt.
-* Cambios de auditoría Base.
-* Cambios en códigos HTTP.
-* Nuevas pantallas.
-* Refactor grande de frontend.
-* Cambios de diseño profundos.
-* Tests nuevos grandes.
+No modificar:
+
+* controllers productivos salvo bug real detectado;
+* services productivos salvo bug real detectado;
+* entities productivas salvo bug real detectado;
+* DTOs productivos salvo bug real detectado;
+* endpoints;
+* rutas;
+* CORS;
+* BCrypt salvo ajuste mínimo estrictamente necesario para test;
+* data.sql salvo que bloquee tests y se justifique;
+* lógica de negocio ya cerrada.
+
+No implementar:
+
+* JWT;
+* Spring Security completo;
+* Testcontainers;
+* Docker;
+* base de datos externa;
+* refactor grande.
+
+---
+
+## Estrategia de testing
+
+### 1. Configuración de tests
+
+Usar herramientas ya disponibles por Spring Boot Starter Test:
+
+* JUnit 5;
+* AssertJ;
+* Mockito;
+* Spring Boot Test;
+* MockMvc;
+* H2 para integración.
+
+Agregar JaCoCo con el plugin Gradle si no está configurado.
+
+Objetivo:
+
+```bash
+./gradlew clean test jacocoTestReport
+```
+
+Si es viable, agregar también:
+
+```bash
+./gradlew jacocoTestCoverageVerification
+```
+
+con umbral razonable. Si el 80% global no se alcanza por estructura actual del proyecto, reportarlo claramente y dejar el reporte generado.
+
+---
+
+### 2. Tests unitarios de services
+
+Crear tests unitarios con Mockito donde tenga sentido.
+
+Prioridad:
+
+#### CategoriaServiceTest
+
+Cubrir:
+
+* crear categoría válida;
+* listar solo categorías no eliminadas si el service lo maneja;
+* obtener por ID existente;
+* error cuando no existe;
+* soft delete.
+
+#### ProductoServiceTest
+
+Cubrir:
+
+* crear producto válido;
+* crear producto con stock 0 fuerza disponible false;
+* crear producto con stock positivo y disponible false respeta false;
+* actualizar producto;
+* actualizar stock 0 fuerza disponible false;
+* error con categoría inexistente;
+* soft delete.
+
+#### UsuarioServiceTest
+
+Cubrir:
+
+* crear usuario hashea password;
+* registro público fuerza rol USUARIO;
+* login correcto con BCrypt;
+* login incorrecto falla;
+* no exponer password en DTO si aplica en mapper/service;
+* email duplicado/reactivación si existe esa lógica.
+
+#### PedidoServiceTest
+
+Cubrir checkout:
+
+* checkout exitoso crea pedido con detalles;
+* calcula total;
+* descuenta stock;
+* si stock queda 0, producto queda no disponible;
+* rechaza producto sin stock suficiente;
+* rechaza producto no disponible;
+* rechaza carrito vacío;
+* operación transaccional/no deja descuentos parciales si falla, si es testeable sin mucho riesgo.
+
+---
+
+### 3. Tests de integración de endpoints
+
+Usar `@SpringBootTest` + `@AutoConfigureMockMvc` o `@WebMvcTest` si encaja mejor.
+
+Preferencia: `@SpringBootTest` + `MockMvc` con H2 en memoria para validar endpoint + service + repository.
+
+Crear un perfil `test` si hace falta:
+
+```properties
+spring.datasource.url=jdbc:h2:mem:foodstore_test;DB_CLOSE_DELAY=-1;MODE=LEGACY
+spring.jpa.hibernate.ddl-auto=create-drop
+spring.sql.init.mode=never
+```
+
+Si los tests necesitan datos, crearlos desde el test, no depender de la base persistente local.
+
+Endpoints prioritarios:
+
+#### CategoriaControllerIntegrationTest
+
+Cubrir:
+
+* `POST /categorias` válido retorna 201;
+* `POST /categorias` inválido retorna 400;
+* `GET /categorias` retorna 200;
+* `GET /categorias/{id}` existente retorna 200;
+* `GET /categorias/{id}` inexistente retorna 404;
+* `DELETE /categorias/{id}` retorna 204 y luego no aparece.
+
+#### ProductoControllerIntegrationTest
+
+Cubrir:
+
+* `POST /productos` válido retorna 201;
+* validaciones de precio/stock/nombre si existen;
+* `GET /productos` retorna 200;
+* `GET /productos/{id}` retorna 200;
+* `PUT /productos/{id}` actualiza;
+* producto con stock 0 queda no disponible;
+* `DELETE /productos/{id}` retorna 204.
+
+#### UsuarioControllerIntegrationTest
+
+Cubrir:
+
+* `POST /usuarios` registra cliente y retorna 201;
+* respuesta no contiene password;
+* password queda hasheada indirectamente validando login;
+* login correcto retorna 200;
+* login incorrecto retorna error;
+* registro no permite crear ADMIN desde request, si el endpoint recibe rol.
+
+#### PedidoControllerIntegrationTest
+
+Cubrir:
+
+* checkout exitoso retorna 201;
+* pedido queda con detalles;
+* stock se descuenta;
+* checkout con stock insuficiente retorna error;
+* checkout con producto no disponible retorna error;
+* listar pedidos retorna 200;
+* actualizar estado de pedido funciona si existe endpoint.
 
 ---
 
 ## Reglas de implementación
 
-* Hacer cambios mínimos.
-* Mantener el estilo actual de la pantalla admin.
-* No migrar a React.
-* No instalar dependencias.
-* Reutilizar `producto.service.ts`.
-* No dispersar llamadas `fetch`.
-* No cambiar contratos existentes salvo agregar/enviar `disponible` si falta.
-* Mantener la pantalla navegable.
+* Primero analizar estructura real del backend.
+* No modificar código productivo salvo bug real y con explicación.
+* Mantener tests simples y legibles.
+* No testear detalles internos innecesarios.
+* No depender de orden de ejecución.
+* No depender de la base H2 persistente local.
+* No usar datos de `backend/data`.
+* No instalar dependencias pesadas.
+* No usar Testcontainers.
+* No cambiar endpoints para que pasen tests.
+* Los tests deben validar el comportamiento real actual.
 
 ---
 
 ## Verificación requerida
 
-Si se modifica frontend, ejecutar:
-
-```bash
-cd frontend
-npm run build
-```
-
-Si se modifica backend, ejecutar también:
+Ejecutar:
 
 ```bash
 cd backend
 ./gradlew clean test
 ```
 
-Si se modifica backend, validar bootRun.
+En Windows:
 
-Pruebas manuales recomendadas:
+```bash
+cd backend
+.\gradlew.bat clean test
+```
 
-1. Entrar como admin.
-2. Crear producto con stock > 0 y marcarlo como no disponible.
-3. Guardar.
-4. Verificar en la tabla admin que aparece como no disponible.
-5. Abrir el producto como cliente.
-6. Confirmar que no permite agregarlo al carrito.
-7. Editar el producto desde admin y marcarlo como disponible.
-8. Confirmar que como cliente ahora sí permite comprarlo.
-9. Editar stock a 0 y confirmar que queda no disponible.
+Si se configura JaCoCo:
+
+```bash
+cd backend
+./gradlew clean test jacocoTestReport
+```
+
+En Windows:
+
+```bash
+cd backend
+.\gradlew.bat clean test jacocoTestReport
+```
+
+Si se configura verificación de cobertura:
+
+```bash
+cd backend
+./gradlew jacocoTestCoverageVerification
+```
+
+---
+
+## Reporte esperado al finalizar
+
+Codex debe informar:
+
+* archivos modificados;
+* tests agregados;
+* qué cubre cada test;
+* si agregó JaCoCo;
+* comando ejecutado;
+* resultado de los tests;
+* ubicación del reporte de cobertura;
+* cobertura obtenida si está disponible;
+* cualquier pendiente o limitación.
 
 ---
 
@@ -170,11 +304,11 @@ Pruebas manuales recomendadas:
 
 La task se considera completa cuando:
 
-* El formulario admin de producto permite editar `disponible`.
-* Al crear producto, se envía `disponible` al backend.
-* Al editar producto, se conserva y envía `disponible`.
-* La tabla o vista admin muestra correctamente si el producto está disponible o no, si ya existía esa columna.
-* El frontend compila.
-* No se cambiaron endpoints.
-* No se rompió catálogo, detalle ni checkout.
-* No se hizo refactor grande.
+* existen tests unitarios reales de services;
+* existen tests de integración reales de endpoints;
+* `clean test` pasa correctamente;
+* se genera reporte de cobertura si se agregó JaCoCo;
+* no se rompió código productivo;
+* no se modificó frontend;
+* no se cambiaron endpoints;
+* no se hizo refactor grande.

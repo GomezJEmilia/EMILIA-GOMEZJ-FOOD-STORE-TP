@@ -29,6 +29,7 @@ const getEstadoClass = (estado: EstadoPedido): string =>
 const buttonLogout = document.getElementById("logoutButton") as HTMLButtonElement;
 const statusElement = document.getElementById("pedido-status") as HTMLParagraphElement;
 const listaPedidos = document.getElementById("pedidos-lista") as HTMLDivElement;
+const detallePanel = document.getElementById("pedido-detalle") as HTMLElement;
 const detalleContenido = document.getElementById("detalle-contenido") as HTMLDivElement;
 const detalleEstado = document.getElementById("detalle-estado") as HTMLSpanElement;
 
@@ -221,6 +222,7 @@ const renderDetalle = (pedido: PedidoResponse | null) => {
       <button id="guardar-estado" class="button button--primary" type="button">
         Guardar estado
       </button>
+      <p id="estado-feedback" class="admin-status">Seleccioná el estado y guardá los cambios</p>
     </div>
 
     <div class="admin-table-wrap">
@@ -282,16 +284,26 @@ const seleccionarPedido = (id: number) => {
   pedidoSeleccionadoId = id;
   const pedido = pedidos.find((item) => item.id === id) ?? null;
   renderDetalle(pedido);
+
+  if (pedido) {
+    setStatus(`Detalle del pedido #${pedido.id} abierto`);
+    detallePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 };
 
 const guardarEstadoPedido = async (id: number) => {
   const select = document.getElementById("pedido-estado-select") as HTMLSelectElement;
+  const feedback = document.getElementById("estado-feedback") as HTMLParagraphElement;
 
   if (!select) return;
 
   const estado = select.value as EstadoPedido;
 
   try {
+    if (feedback) {
+      feedback.textContent = "Guardando estado...";
+    }
+
     const pedidoActualizado = await actualizarEstadoPedido(id, estado);
 
     pedidos = pedidos.map((pedido) =>
@@ -301,12 +313,24 @@ const guardarEstadoPedido = async (id: number) => {
     renderPedidos();
     renderDetalle(pedidoActualizado);
     setStatus("Estado actualizado correctamente");
+
+    const feedbackActualizado = document.getElementById(
+      "estado-feedback"
+    ) as HTMLParagraphElement;
+
+    if (feedbackActualizado) {
+      feedbackActualizado.textContent = `Estado actualizado a ${ESTADO_LABELS[pedidoActualizado.estado]}`;
+    }
   } catch (error) {
     const message = error instanceof Error
       ? error.message
       : "No se pudo actualizar el estado";
 
     setStatus(message);
+
+    if (feedback) {
+      feedback.textContent = message;
+    }
   }
 };
 

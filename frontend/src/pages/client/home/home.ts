@@ -1,14 +1,17 @@
-import { checkAuthUser, getCurrentUser, logout } from "../../../utils/auth";
+import { getCurrentUser, logout } from "../../../utils/auth";
 import { addToCart, decreaseQuantity, getCartTotalQuantity, getCart, increaseQuantity } from "../../../utils/cart";
 import { obtenerCategorias } from "../../../services/categoria.service";
 import { obtenerProductos } from "../../../services/producto.service";
 import type { ICategory } from "../../../types/ICategory";
 import type { Product } from "../../../types/Product";
+import { navigate } from "../../../utils/navigate";
 import { getProductImageSrc } from "../../../utils/productImages";
 
 
 const contenedorProductos = document.getElementById("contenedor-productos") as HTMLDivElement;
 const listaCategorias = document.getElementById("lista-categorias") as HTMLUListElement;
+const sidebar = document.querySelector(".sidebar") as HTMLElement;
+const toggleCategorias = document.getElementById("toggle-categorias") as HTMLButtonElement;
 const inputBusqueda = document.getElementById("buscador") as HTMLInputElement;
 const buttonLogout = document.getElementById("logoutButton") as HTMLButtonElement;
 const formBusqueda = document.querySelector(".search") as HTMLFormElement;
@@ -26,10 +29,19 @@ let categorias: ICategory[] = [];
 
 const cargarNav = () => {
   const user = getCurrentUser();
+  const navList = document.querySelector(".nav__list");
 
   const userSpan = document.getElementById("nav-user");
   if (userSpan && user) {
     userSpan.textContent = user.nombre;
+  }
+
+  if (user?.rol === "admin" && navList && !document.getElementById("admin-return-link")) {
+    const item = document.createElement("li");
+    item.className = "nav__item";
+    item.id = "admin-return-link";
+    item.innerHTML = `<a class="nav__link" href="../../admin/home/home.html">Volver al panel admin</a>`;
+    navList.appendChild(item);
   }
 
   const cartCount = document.getElementById("cart-count");
@@ -94,9 +106,18 @@ const cargarProductos = () => {
   if (productosFiltrados.length === 0) {
     contenedorProductos.innerHTML = `
       <div class="products__empty">
-        <p>No se encontraron productos</p>
+        <p>No se encontraron productos con los filtros actuales.</p>
+        <p>Probá cambiar la búsqueda o limpiar los filtros.</p>
+        <button id="btn-limpiar-filtros" class="button button--secondary" type="button">
+          Limpiar filtros
+        </button>
       </div>
     `;
+
+    document
+      .getElementById("btn-limpiar-filtros")
+      ?.addEventListener("click", limpiarFiltros);
+
     return;
   }
 
@@ -221,6 +242,28 @@ const cargarCategorias = () => {
   });
 };
 
+const limpiarFiltros = () => {
+  textoBusqueda = "";
+  categoriaSeleccionada = null;
+  ordenSeleccionado = "default";
+  inputBusqueda.value = "";
+  selectOrden.value = "default";
+  cargarCategorias();
+  cargarProductos();
+};
+
+const configurarToggleCategorias = () => {
+  if (!sidebar || !toggleCategorias) return;
+
+  toggleCategorias.addEventListener("click", () => {
+    const isOpen = sidebar.classList.toggle("sidebar--open");
+    toggleCategorias.textContent = isOpen
+      ? "Ocultar categorías"
+      : "Mostrar categorías";
+    toggleCategorias.setAttribute("aria-expanded", String(isOpen));
+  });
+};
+
 
 
 const cargarCatalogo = async () => {
@@ -260,11 +303,17 @@ const cargarCatalogo = async () => {
 };
 
 const initPage = () => {
-  checkAuthUser(
-    "/src/pages/auth/login/login.html",
-    "/src/pages/admin/home/home.html",
-    "client"
-  );
+  const user = getCurrentUser();
+
+  if (!user) {
+    navigate("/src/pages/auth/login/login.html");
+    return;
+  }
+
+  if (user.rol !== "client" && user.rol !== "admin") {
+    navigate("/src/pages/auth/login/login.html");
+    return;
+  }
 
   inputBusqueda.addEventListener("input", () => {
     textoBusqueda = inputBusqueda.value;
@@ -283,6 +332,7 @@ const initPage = () => {
   });
 
   buttonLogout?.addEventListener("click", () => { logout(); });
+  configurarToggleCategorias();
 
   cargarNav();
   cargarCatalogo();
