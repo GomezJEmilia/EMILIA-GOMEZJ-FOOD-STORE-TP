@@ -1,6 +1,10 @@
 HELP.md
 .gradle
 build/
+data/
+*.mv.db
+*.trace.db
+*.lock.db
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/

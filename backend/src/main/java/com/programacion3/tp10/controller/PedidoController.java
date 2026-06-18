@@ -1,5 +1,6 @@
 package com.programacion3.tp10.controller;
 
+import com.programacion3.tp10.dto.pedido.PedidoCheckoutCreate;
 import com.programacion3.tp10.dto.pedido.PedidoCreate;
 import com.programacion3.tp10.dto.pedido.PedidoDto;
 import com.programacion3.tp10.dto.pedido.PedidoEdit;
@@ -8,6 +9,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,6 +26,7 @@ public class PedidoController {
     private final PedidoService pedidoService;
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     @Operation(
             summary = "Crear pedido",
             description = "Genera un nuevo pedido para un usuario"
@@ -36,6 +39,20 @@ public class PedidoController {
         return pedidoService.crear(dto);
     }
 
+    @PostMapping("/checkout")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(
+            summary = "Crear checkout",
+            description = "Genera un pedido completo con sus detalles"
+    )
+    public PedidoDto checkout(
+            @RequestBody
+            @Valid
+            PedidoCheckoutCreate dto) {
+
+        return pedidoService.checkout(dto);
+    }
+
     @GetMapping
     @Operation(
             summary = "Listar pedidos",
@@ -44,6 +61,17 @@ public class PedidoController {
     public List<PedidoDto> listar() {
 
         return pedidoService.listar();
+    }
+
+    @GetMapping("/usuario/{usuarioId}")
+    @Operation(
+            summary = "Listar pedidos por usuario",
+            description = "Obtiene todos los pedidos activos asociados a un usuario"
+    )
+    public List<PedidoDto> listarPorUsuario(
+            @PathVariable Long usuarioId) {
+
+        return pedidoService.listarPorUsuario(usuarioId);
     }
 
     @GetMapping("/{id}")
@@ -70,6 +98,7 @@ public class PedidoController {
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(
             summary = "Eliminar pedido",
             description = "Realiza una baja lógica del pedido"

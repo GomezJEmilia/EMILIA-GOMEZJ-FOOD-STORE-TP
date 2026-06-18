@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalle Producto</title>
+    <title>Detalle de producto</title>
 
     <link rel="stylesheet" href="/src/styles/style.css">
 </head>
@@ -20,7 +20,7 @@
 
             <ul class="nav__list">
                 <li><a class="nav__link" href="../home/home.html">Inicio</a></li>
-                <li><a class="nav__link" href="#">Mis Pedidos</a></li>
+                <li><a class="nav__link" href="../misPedidos/misPedidos.html">Mis pedidos</a></li>
                 <li>
                     <a class="nav__link" href="/src/pages/cart/cart.html">
                         Carrito
@@ -30,7 +30,7 @@
             </ul>
 
             <button id="logoutButton" class="button button--primary">
-                Cerrar Sesión
+                Cerrar sesión
             </button>
 
         </nav>
@@ -51,6 +51,8 @@
             <span id="producto-disponible" class="detalle__stock"></span>
 
             <p id="producto-descripcion" class="detalle__descripcion"></p>
+
+            <p id="detalle-status" class="admin-status" aria-live="polite"></p>
 
             <div class="detalle__cantidad">
 

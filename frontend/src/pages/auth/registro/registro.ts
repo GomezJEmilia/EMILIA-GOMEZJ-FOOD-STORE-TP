@@ -1,41 +1,52 @@
-import type { IUser } from "../../../types/IUser";
+import { registrarUsuario } from "../../../services/usuario.service";
 
 const form = document.getElementById("form-registro") as HTMLFormElement;
 
-form.addEventListener("submit", (e) => {
+const obtenerNombreYApellido = (nombreCompleto: string) => {
+  const partes = nombreCompleto.split(" ").filter(Boolean);
+  const nombre = partes[0] ?? "";
+  const apellido = partes.slice(1).join(" ") || "Sin apellido";
+
+  return { nombre, apellido };
+};
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const nombre = (document.getElementById("nombre") as HTMLInputElement).value.trim();
   const email = (document.getElementById("email") as HTMLInputElement).value.trim();
   const password = (document.getElementById("password") as HTMLInputElement).value.trim();
 
-  if (!email || !password) {
+  if (!nombre || !email || !password) {
     alert("Todos los campos son obligatorios");
     return;
   }
 
-  const users: IUser[] = JSON.parse(localStorage.getItem("users") ?? "[]");
-
-  const userExists = users.some(u => u.email === email);
-
-  if (userExists) {
-    alert("El usuario ya existe");
+  if (password.length < 6) {
+    alert("La contrasena debe tener minimo 6 caracteres");
     return;
   }
 
-  const newUser: IUser = {
-  id: Date.now(),
-  nombre,
-  email,
-  password,
-  rol: email.includes("admin") ? "admin" : "client"
-};
+  const nombreUsuario = obtenerNombreYApellido(nombre);
 
-  users.push(newUser);
+  try {
+    await registrarUsuario({
+      nombre: nombreUsuario.nombre,
+      apellido: nombreUsuario.apellido,
+      email,
+      celular: "Sin especificar",
+      contrasenia: password,
+      rol: "USUARIO",
+    });
 
-  localStorage.setItem("users", JSON.stringify(users));
+    alert("Usuario registrado con exito");
 
-  alert("Usuario registrado con éxito");
+    window.location.href = "../login/login.html";
+  } catch (error) {
+    const message = error instanceof Error
+      ? error.message
+      : "No se pudo registrar el usuario";
 
-  window.location.href = "../login/login.html";
+    alert(message);
+  }
 });

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Pedidos</title>
+    <link rel="stylesheet" href="/src/styles/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a class="nav__left" href="../home/home.html">Food Store Admin</a>
+            <ul class="nav__list">
+                <li><a class="nav__link" href="../home/home.html">Dashboard</a></li>
+                <li><a class="nav__link nav__link--active" href="./pedidos.html">Pedidos</a></li>
+                <li><a class="nav__link" href="../productos/productos.html">Productos</a></li>
+                <li><a class="nav__link" href="../categorias/categorias.html">Categorías</a></li>
+                <li><a class="nav__link" href="../usuarios/usuarios.html">Usuarios</a></li>
+                <li><a class="nav__link" href="/src/pages/client/home/home.html">Ver Tienda</a></li>
+            </ul>
+            <div class="nav__right">
+                <span id="admin-user"></span>
+                <button id="logoutButton" class="button button--secondary">Cerrar Sesión</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-dashboard">
+        <section class="admin-hero">
+            <div>
+                <p class="admin-hero__label">Gestión administrativa</p>
+                <h1>Pedidos</h1>
+            </div>
+            <p id="pedido-status" class="admin-status">Cargando pedidos...</p>
+        </section>
+
+        <section class="admin-panel">
+            <div class="admin-panel__header">
+                <h2>Listado de pedidos</h2>
+                <span id="pedidos-count" class="admin-pill">0 pedidos</span>
+            </div>
+
+            <div class="admin-actions admin-filter-bar" aria-label="Filtro por estado">
+                <button class="button button--secondary filtro-estado" type="button" data-estado="TODOS">Todos</button>
+                <button class="button button--secondary filtro-estado" type="button" data-estado="PENDIENTE">Pendiente</button>
+                <button class="button button--secondary filtro-estado" type="button" data-estado="CONFIRMADO">Confirmado</button>
+                <button class="button button--secondary filtro-estado" type="button" data-estado="CANCELADO">Cancelado</button>
+                <button class="button button--secondary filtro-estado" type="button" data-estado="TERMINADO">Entregado</button>
+            </div>
+
+            <div id="pedidos-lista" class="admin-table-wrap"></div>
+        </section>
+
+        <section id="pedido-detalle" class="admin-panel admin-detail-panel">
+            <div class="admin-panel__header">
+                <h2>Detalle de pedido</h2>
+                <span id="detalle-estado" class="admin-pill">Sin selección</span>
+            </div>
+
+            <div id="detalle-contenido">
+                <p class="admin-empty">Seleccioná un pedido para ver su detalle completo</p>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="./pedidos.ts"></script>
+</body>
+
+</html>

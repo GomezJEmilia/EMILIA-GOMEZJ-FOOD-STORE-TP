@@ -1,42 +1,40 @@
-# TP10 - API REST con Spring Boot
+# Food Store Backend
 
-## Descripción
+API REST del proyecto Food Store para la gestion de usuarios, categorias, productos, pedidos y detalles de pedido.
 
-Este proyecto consiste en el desarrollo de una API REST para la gestión de usuarios, categorías, productos, pedidos y detalles de pedido.
-
-La aplicación fue desarrollada utilizando Spring Boot, Spring Data JPA y base de datos H2, aplicando una arquitectura en capas (Controller, Service y Repository), validaciones de datos, manejo global de excepciones y documentación automática mediante Swagger OpenAPI.
+La aplicacion utiliza Spring Boot 3.4.12, Spring Data JPA y base de datos H2, aplicando una arquitectura en capas Controller, Service y Repository, validaciones de datos, manejo global de excepciones y documentacion automatica mediante Swagger OpenAPI.
 
 ---
 
-## Tecnologías utilizadas
+## Tecnologias utilizadas
 
-* Java 21
-* Spring Boot 4
-* Spring Data JPA
-* Hibernate
-* H2 Database
-* Swagger OpenAPI (SpringDoc)
-* Lombok
-* Gradle
+* Java 21.
+* Spring Boot 3.4.12.
+* Spring Data JPA.
+* Hibernate.
+* Jakarta Validation.
+* H2 Database.
+* Springdoc OpenAPI / Swagger.
+* Lombok.
+* Gradle Wrapper.
 
 ---
 
 ## Arquitectura del proyecto
 
-La aplicación está organizada siguiendo una arquitectura en capas:
+La aplicacion esta organizada siguiendo una arquitectura en capas:
 
 ```text
 src/main/java
-│
-├── controller
-├── dto
-├── exception
-├── model
-│   ├── entities
-│   └── enums
-├── repository
-├── service
-└── Tp10Application
+  controller
+  dto
+  exception
+  model
+    entities
+    enums
+  repository
+  service
+  Tp10Application
 ```
 
 ### Capas implementadas
@@ -47,7 +45,7 @@ Responsable de exponer los endpoints REST y recibir las solicitudes HTTP.
 
 #### Service
 
-Contiene la lógica de negocio de la aplicación.
+Contiene la logica de negocio de la aplicacion.
 
 #### Repository
 
@@ -65,59 +63,88 @@ Contiene el manejo global de errores mediante `@RestControllerAdvice`.
 
 ## Funcionalidades implementadas
 
-### Categorías
+### Categorias
 
-* Crear categoría
-* Buscar categoría por ID
-* Listar categorías
-* Modificar categoría
-* Baja lógica de categoría
+* Crear categoria.
+* Buscar categoria por ID.
+* Listar categorias.
+* Modificar categoria.
+* Baja logica de categoria.
 
 ### Productos
 
-* Crear producto
-* Buscar producto por ID
-* Listar productos
-* Buscar productos por categoría
-* Modificar producto
-* Baja lógica de producto
+* Crear producto.
+* Buscar producto por ID.
+* Listar productos.
+* Buscar productos por categoria.
+* Modificar producto.
+* Baja logica de producto.
 
 ### Usuarios
 
-* Crear usuario
-* Buscar usuario por ID
-* Buscar usuario por email
-* Listar usuarios
-* Modificar usuario
-* Baja lógica de usuario
+* Crear usuario.
+* Login basico contra backend.
+* Buscar usuario por ID.
+* Buscar usuario por email.
+* Listar usuarios.
+* Modificar usuario.
+* Baja logica de usuario.
 
 ### Pedidos
 
-* Crear pedido
-* Buscar pedido por ID
-* Listar pedidos
-* Modificar pedido
-* Baja lógica de pedido
+* Crear pedido.
+* Checkout real mediante `POST /pedidos/checkout`.
+* Buscar pedido por ID.
+* Listar pedidos.
+* Listar pedidos por usuario.
+* Modificar pedido.
+* Baja logica de pedido.
 
 ### Detalles de Pedido
 
-* Crear detalle de pedido
-* Buscar detalle por ID
-* Listar detalles
-* Eliminar detalle
+* Crear detalle de pedido.
+* Buscar detalle por ID.
+* Listar detalles.
+* Baja logica de detalle.
 
 ---
 
 ## Persistencia
 
-La aplicación utiliza Spring Data JPA para la persistencia de datos.
+La aplicacion utiliza Spring Data JPA para la persistencia de datos.
 
 Se implementaron relaciones entre entidades:
 
-* Usuario → Pedido (OneToMany)
-* Pedido → DetallePedido (OneToMany)
-* Producto → Categoria (ManyToOne)
-* DetallePedido → Producto (ManyToOne)
+* Usuario -> Pedido (OneToMany).
+* Pedido -> DetallePedido (OneToMany).
+* Producto -> Categoria (ManyToOne).
+* DetallePedido -> Producto (ManyToOne).
+
+La base utiliza H2 persistente en archivo:
+
+```text
+jdbc:h2:file:./data/foodstore
+```
+
+Consola H2:
+
+```text
+http://localhost:8080/h2-console
+```
+
+Configuracion:
+
+```text
+JDBC URL: jdbc:h2:file:./data/foodstore
+User: sa
+Password:
+```
+
+Los datos iniciales se cargan desde:
+
+```text
+src/main/resources/data.sql
+```
 
 ---
 
@@ -127,18 +154,18 @@ Se incorporaron validaciones utilizando Jakarta Validation.
 
 Ejemplos:
 
-* Nombre obligatorio
-* Email válido
-* Precio mayor a cero
-* Stock no negativo
-* Nombres únicos de categorías y productos
-* Email único para usuarios
+* Nombre obligatorio.
+* Email valido.
+* Precio mayor a cero.
+* Stock no negativo.
+* Nombres unicos de categorias y productos.
+* Email unico para usuarios.
 
 ---
 
 ## Manejo de errores
 
-Se implementó un manejador global de excepciones mediante:
+Se implemento un manejador global de excepciones mediante:
 
 ```java
 @RestControllerAdvice
@@ -146,18 +173,18 @@ Se implementó un manejador global de excepciones mediante:
 
 Permitiendo devolver respuestas consistentes ante:
 
-* Recursos inexistentes
-* Errores de validación
-* Duplicados
-* Errores generales del servidor
+* Recursos inexistentes.
+* Errores de validacion.
+* Duplicados.
+* Errores generales del servidor.
 
 ---
 
-## Documentación Swagger
+## Documentacion Swagger
 
-La API cuenta con documentación interactiva generada automáticamente mediante Swagger OpenAPI.
+La API cuenta con documentacion interactiva generada automaticamente mediante Swagger OpenAPI.
 
-Una vez iniciada la aplicación, acceder a:
+Una vez iniciada la aplicacion, acceder a:
 
 ```text
 http://localhost:8080/swagger-ui/index.html
@@ -165,72 +192,32 @@ http://localhost:8080/swagger-ui/index.html
 
 ---
 
-## Base de datos H2
+## Ejecucion del proyecto
 
-La aplicación utiliza una base de datos H2 en memoria.
-
-Consola H2:
-
-```text
-http://localhost:8080/h2-console
-```
-
-Configuración:
-
-```text
-JDBC URL: jdbc:h2:mem:testdb
-User: sa
-Password:
-```
-
----
-
-## Ejecución del proyecto
-
-### Ejecutar aplicación
-
-Desde IntelliJ:
-
-Ejecutar la clase:
-
-```text
-Tp10Application
-```
-
-o mediante Gradle:
+Desde la carpeta `backend`:
 
 ```bash
+./gradlew clean test
 ./gradlew bootRun
 ```
 
----
+En Windows tambien puede usarse:
 
-## Pruebas realizadas
+```powershell
+.\gradlew.bat clean test
+.\gradlew.bat bootRun
+```
 
-Se verificó el correcto funcionamiento de la API mediante Swagger UI y Postman.
+Estado actual de tests:
 
-Pruebas realizadas:
-
-* Alta de categorías
-* Modificación de categorías
-* Baja lógica de categorías
-* Alta de productos
-* Modificación de productos
-* Baja lógica de productos
-* Alta de usuarios
-* Búsqueda de usuarios por ID
-* Búsqueda de usuarios por email
-* Creación de pedidos
-* Creación de detalles de pedido
-* Persistencia de datos con JPA
-* Validaciones de entrada
-* Manejo global de excepciones
-* Documentación Swagger
+* `clean test` finaliza correctamente.
+* Todavia no hay tests reales de backend.
+* La tarea de tests queda en estado `NO-SOURCE`.
 
 ---
 
 ## Autor
 
-Emilia Gómez Juárez
+Emilia Gomez Juarez
 
-Trabajo práctico realizado para la materia Programación III.
+Trabajo practico realizado para la materia Programacion III.

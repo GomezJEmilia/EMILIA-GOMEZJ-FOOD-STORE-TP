@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de categorías | Food Store</title>
+    <link rel="stylesheet" href="/src/styles/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a class="nav__left" href="../home/home.html">Food Store Admin</a>
+            <ul class="nav__list">
+                <li><a class="nav__link" href="../home/home.html">Dashboard</a></li>
+                <li><a class="nav__link" href="../pedidos/pedidos.html">Pedidos</a></li>
+                <li><a class="nav__link" href="../productos/productos.html">Productos</a></li>
+                <li><a class="nav__link nav__link--active" href="./categorias.html">Categorías</a></li>
+                <li><a class="nav__link" href="../usuarios/usuarios.html">Usuarios</a></li>
+                <li><a class="nav__link" href="/src/pages/client/home/home.html">Ver Tienda</a></li>
+            </ul>
+            <div class="nav__right">
+                <span id="admin-user"></span>
+                <button id="logoutButton" class="button button--secondary">Cerrar Sesión</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-dashboard">
+        <section class="admin-hero">
+            <div>
+                <p class="admin-hero__label">Gestión administrativa</p>
+                <h1>Categorías</h1>
+            </div>
+            <p id="categoria-status" class="admin-status">Cargando categorías...</p>
+        </section>
+
+        <section class="admin-grid admin-grid--form">
+            <article class="admin-panel">
+                <div class="admin-panel__header">
+                    <h2 id="form-title">Nueva categoría</h2>
+                </div>
+
+                <form id="categoria-form" class="admin-form">
+                    <input type="hidden" id="categoria-id">
+
+                    <label class="formulario__grupo" for="categoria-nombre">
+                        <span class="formulario__label">Nombre</span>
+                        <input
+                            id="categoria-nombre"
+                            class="formulario__input"
+                            type="text"
+                            maxlength="50"
+                            required
+                        >
+                    </label>
+
+                    <label class="formulario__grupo" for="categoria-descripcion">
+                        <span class="formulario__label">Descripción</span>
+                        <textarea
+                            id="categoria-descripcion"
+                            class="formulario__input admin-form__textarea"
+                            maxlength="255"
+                            rows="4"
+                            required
+                        ></textarea>
+                    </label>
+
+                    <div class="admin-actions">
+                        <button type="submit" class="button button--primary">Guardar</button>
+                        <button id="cancel-edit" type="button" class="button button--secondary">Cancelar</button>
+                    </div>
+                </form>
+            </article>
+
+            <article class="admin-panel">
+                <div class="admin-panel__header">
+                    <h2>Resumen</h2>
+                    <span id="categorias-count" class="admin-pill">0 categorías</span>
+                </div>
+                <p class="admin-empty">
+                    Las categorías organizan el catálogo y alimentan los filtros de la tienda.
+                </p>
+            </article>
+        </section>
+
+        <section class="admin-panel">
+            <div class="admin-panel__header">
+                <h2>Listado de categorías</h2>
+            </div>
+
+            <div id="categorias-lista" class="admin-table-wrap"></div>
+        </section>
+    </main>
+
+    <script type="module" src="./categorias.ts"></script>
+</body>
+
+</html>

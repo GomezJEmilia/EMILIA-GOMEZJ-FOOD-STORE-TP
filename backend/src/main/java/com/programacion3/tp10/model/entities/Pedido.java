@@ -2,8 +2,8 @@ package com.programacion3.tp10.model.entities;
 
 
 import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.programacion3.tp10.model.enums.Estado;
 import com.programacion3.tp10.model.enums.FormaPago;
@@ -35,7 +35,7 @@ public class Pedido extends Base implements Calculable {
             cascade = CascadeType.ALL,
             orphanRemoval = true)
     @ToString.Exclude
-    private Set<DetallePedido> detalles = new HashSet<>();
+    private List<DetallePedido> detalles = new ArrayList<>();
 
 
     public void addDetallePedido(int cantidad, Producto producto) {

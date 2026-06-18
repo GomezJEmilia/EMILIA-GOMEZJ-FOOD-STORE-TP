@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,7 +25,7 @@ public class CategoriaController {
     private final CategoriaService categoriaService;
 
     @PostMapping
-
+    @ResponseStatus(HttpStatus.CREATED)
     @Operation(
             summary = "Crear categoría",
             description = "Crea una nueva categoría en el sistema"
@@ -71,6 +72,7 @@ public class CategoriaController {
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(
             summary = "Eliminar categoría",
             description = "Realiza una baja lógica de la categoría"

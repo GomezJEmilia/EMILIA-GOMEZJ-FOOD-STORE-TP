@@ -10,6 +10,7 @@ public record ProductoDto(
         String descripcion,
         int stock,
         String imagen,
+        Boolean disponible,
         CategoriaDto categoriaDto) {
 
     public static ProductoDto toDto(Producto producto) {
@@ -20,6 +21,7 @@ public record ProductoDto(
                 producto.getDescripcion(),
                 producto.getStock(),
                 producto.getImagen(),
+                producto.getDisponible(),
                 producto.getCategoria() != null
                         ? CategoriaDto.toDto(producto.getCategoria())
                         : null);

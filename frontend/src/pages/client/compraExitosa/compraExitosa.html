@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/src/styles/style.css">
+  <title>Compra exitosa</title>
+</head>
+
+<body>
+  <header class="header">
+    <h1 class="header__title">Compra exitosa</h1>
+  </header>
+
+  <main class="success-layout">
+    <section class="cart-list success-panel">
+      <div class="success-mark" aria-hidden="true">✓</div>
+      <p class="success-eyebrow">Pedido realizado correctamente</p>
+      <h2>Compra realizada con éxito</h2>
+      <div id="compra-detalle" class="success-detail"></div>
+
+      <div class="success-actions">
+        <a class="button button--primary" href="../misPedidos/misPedidos.html">Ver Mis Pedidos</a>
+        <a class="button button--secondary" href="../home/home.html">Volver a la Tienda</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./compraExitosa.ts"></script>
+</body>
+
+</html>

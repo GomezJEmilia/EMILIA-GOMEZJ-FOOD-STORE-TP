@@ -15,6 +15,10 @@ public interface UsuarioRepository
 
     boolean existsByEmailIgnoreCase(String email);
 
+    boolean existsByEmailIgnoreCaseAndEliminadoFalse(String email);
+
+    Optional<Usuario> findByEmailIgnoreCaseAndEliminadoTrue(String email);
+
     List<Usuario> findByEliminadoFalse();
 
     Optional<Usuario> findByIdAndEliminadoFalse(Long id);

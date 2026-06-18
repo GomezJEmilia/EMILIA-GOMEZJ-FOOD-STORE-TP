@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/src/styles/style.css">
+  <title>Confirmar compra</title>
+</head>
+
+<body>
+  <header class="header">
+    <h1 class="header__title">Confirmar compra</h1>
+    <a href="../../cart/cart.html">← Volver al carrito</a>
+  </header>
+
+  <main class="cart-layout checkout-layout">
+    <section class="cart-list checkout-panel">
+      <h2>Resumen del pedido</h2>
+      <div id="confirm-items"></div>
+      <p id="confirm-status" class="admin-status" aria-live="polite"></p>
+    </section>
+
+    <aside class="cart-summary checkout-summary">
+      <h3>Datos de la compra</h3>
+
+      <label class="cart-summary__row" for="forma-pago">
+        <span>Forma de pago</span>
+        <select id="forma-pago">
+          <option value="EFECTIVO">Efectivo</option>
+          <option value="TRANSFERENCIA">Transferencia</option>
+          <option value="TARJETA">Tarjeta</option>
+        </select>
+      </label>
+
+      <div class="cart-summary__row">
+        <span>Subtotal</span>
+        <span id="confirm-subtotal">$0</span>
+      </div>
+
+      <div class="cart-summary__total">
+        <span>Total final</span>
+        <span id="confirm-total">$0</span>
+      </div>
+
+      <button id="btn-confirmar-compra" class="button button--primary" type="button">
+        Confirmar compra
+      </button>
+      <a class="button button--secondary" href="../../cart/cart.html">Volver al carrito</a>
+    </aside>
+  </main>
+
+  <script type="module" src="./confirmarCompra.ts"></script>
+</body>
+
+</html>

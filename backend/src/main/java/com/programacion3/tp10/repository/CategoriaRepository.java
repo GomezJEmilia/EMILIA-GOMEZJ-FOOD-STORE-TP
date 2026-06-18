@@ -14,7 +14,11 @@ public interface CategoriaRepository
 
     boolean existsByNombreIgnoreCase(String nombre);
 
+    boolean existsByNombreIgnoreCaseAndEliminadoFalse(String nombre);
+
     List<Categoria> findByEliminadoFalse();
 
     Optional<Categoria> findByIdAndEliminadoFalse(Long id);
+
+    Optional<Categoria> findByNombreIgnoreCaseAndEliminadoTrue(String nombre);
 }

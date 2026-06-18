@@ -23,6 +23,8 @@ public record ProductoCreate(
 
         String imagen,
 
+        Boolean disponible,
+
         Long categoriaId) {
 
     public Producto toEntity(Categoria categoria) {

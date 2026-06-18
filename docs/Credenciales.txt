@@ -1,0 +1,7 @@
+Admin
+email: admin@foodstore.com
+contraseña: Admin123
+
+Cliente
+email: cliente@foodstore.com
+contraseña: Cliente123

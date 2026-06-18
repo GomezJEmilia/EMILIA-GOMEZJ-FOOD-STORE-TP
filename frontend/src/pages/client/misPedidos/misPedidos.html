@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/src/styles/style.css">
+    <title>Mis Pedidos</title>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__left">
+                <h1 class="nav__logo">Food Store</h1>
+            </div>
+
+            <ul class="nav__list">
+                <li class="nav__item"><a class="nav__link" href="../home/home.html">Inicio</a></li>
+                <li class="nav__item"><a class="nav__link" href="./misPedidos.html">Mis pedidos</a></li>
+                <li class="nav__item">
+                    <a class="nav__link nav__cart" href="/src/pages/cart/cart.html">
+                        Carrito <span id="cart-count" class="nav__badge">0</span>
+                    </a>
+                </li>
+                <li class="nav__item">
+                    <span id="nav-user">Usuario</span>
+                </li>
+            </ul>
+
+            <div class="nav__right">
+                <button id="logoutButton" class="button button--primary">
+                    Cerrar sesión
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-dashboard">
+        <section class="content">
+            <h2 class="content__title">Mis Pedidos</h2>
+            <div id="pedidos-container" class="cart-list"></div>
+        </section>
+    </main>
+
+    <div id="pedido-modal" class="order-modal" hidden>
+        <div class="order-modal__overlay" data-close-modal></div>
+        <section
+            class="order-modal__dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pedido-modal-title">
+            <button
+                id="pedido-modal-close"
+                class="order-modal__close"
+                type="button"
+                aria-label="Cerrar detalle">
+                &times;
+            </button>
+            <div id="pedido-modal-content"></div>
+        </section>
+    </div>
+
+    <script type="module" src="./misPedidos.ts"></script>
+</body>
+
+</html>

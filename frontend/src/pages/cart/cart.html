@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="UTF-8" />
@@ -14,10 +14,10 @@
     <a href="../client/home/home.html">← Volver</a>
   </header>
 
-  <main class="cart-layout">
+  <main class="cart-layout checkout-layout">
     <section id="cart-container" class="cart-list"></section>
 
-    <aside class="cart-summary">
+    <aside class="cart-summary checkout-summary">
       <h3>Resumen del pedido</h3>
 
       <div class="cart-summary__row">
@@ -25,17 +25,12 @@
         <span id="cart-subtotal">$0</span>
       </div>
 
-      <div class="cart-summary__row">
-        <span>Envío</span>
-        <span>$500</span>
-      </div>
-
-      <hr>
-
       <div class="cart-summary__total">
         <span>Total</span>
         <span id="cart-total">$0</span>
       </div>
+
+      <p id="cart-status" class="admin-status" aria-live="polite"></p>
 
       <button class="button button--primary">Finalizar compra</button>
       <button id="btn-vaciar" class="button button--secondary">Vaciar carrito</button>

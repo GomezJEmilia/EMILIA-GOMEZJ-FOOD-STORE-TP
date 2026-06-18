@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de usuarios | Food Store</title>
+    <link rel="stylesheet" href="/src/styles/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a class="nav__left" href="../home/home.html">Food Store Admin</a>
+            <ul class="nav__list">
+                <li><a class="nav__link" href="../home/home.html">Dashboard</a></li>
+                <li><a class="nav__link" href="../pedidos/pedidos.html">Pedidos</a></li>
+                <li><a class="nav__link" href="../productos/productos.html">Productos</a></li>
+                <li><a class="nav__link" href="../categorias/categorias.html">Categorías</a></li>
+                <li><a class="nav__link nav__link--active" href="./usuarios.html">Usuarios</a></li>
+                <li><a class="nav__link" href="/src/pages/client/home/home.html">Ver Tienda</a></li>
+            </ul>
+            <div class="nav__right">
+                <span id="admin-user"></span>
+                <button id="logoutButton" class="button button--secondary">Cerrar Sesión</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-dashboard">
+        <section class="admin-hero">
+            <div>
+                <p class="admin-hero__label">Gestión administrativa</p>
+                <h1>Usuarios</h1>
+            </div>
+            <p id="usuario-status" class="admin-status">Cargando usuarios...</p>
+        </section>
+
+        <section class="admin-grid admin-grid--form">
+            <article class="admin-panel">
+                <div class="admin-panel__header">
+                    <h2 id="form-title">Nuevo usuario</h2>
+                </div>
+
+                <form id="usuario-form" class="admin-form">
+                    <input type="hidden" id="usuario-id">
+
+                    <div class="admin-form__row">
+                        <label class="formulario__grupo" for="usuario-nombre">
+                            <span class="formulario__label">Nombre</span>
+                            <input id="usuario-nombre" class="formulario__input" type="text" required>
+                        </label>
+
+                        <label class="formulario__grupo" for="usuario-apellido">
+                            <span class="formulario__label">Apellido</span>
+                            <input id="usuario-apellido" class="formulario__input" type="text" required>
+                        </label>
+                    </div>
+
+                    <label class="formulario__grupo" for="usuario-email">
+                        <span class="formulario__label">Email</span>
+                        <input id="usuario-email" class="formulario__input" type="email" required>
+                    </label>
+
+                    <label class="formulario__grupo" for="usuario-celular">
+                        <span class="formulario__label">Celular</span>
+                        <input id="usuario-celular" class="formulario__input" type="text" required>
+                    </label>
+
+                    <div id="alta-fields">
+                        <label class="formulario__grupo" for="usuario-contrasenia">
+                            <span class="formulario__label">Contraseña</span>
+                            <input id="usuario-contrasenia" class="formulario__input" type="password" minlength="6" required>
+                        </label>
+
+                        <label class="formulario__grupo" for="usuario-rol">
+                            <span class="formulario__label">Rol</span>
+                            <select id="usuario-rol" class="formulario__input" required>
+                                <option value="USUARIO">Usuario</option>
+                                <option value="ADMIN">Admin</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="admin-actions">
+                        <button type="submit" class="button button--primary">Guardar</button>
+                        <button id="cancel-edit" type="button" class="button button--secondary">Cancelar</button>
+                    </div>
+                </form>
+            </article>
+
+            <article class="admin-panel">
+                <div class="admin-panel__header">
+                    <h2>Resumen</h2>
+                    <span id="usuarios-count" class="admin-pill">0 usuarios</span>
+                </div>
+                <div class="admin-list">
+                    <div class="admin-list__item">
+                        <span>Clientes</span>
+                        <strong id="usuarios-clientes-count">0</strong>
+                    </div>
+                    <div class="admin-list__item">
+                        <span>Admins</span>
+                        <strong id="usuarios-admins-count">0</strong>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="admin-panel">
+            <div class="admin-panel__header">
+                <h2>Listado de usuarios</h2>
+            </div>
+
+            <div id="usuarios-lista" class="admin-table-wrap"></div>
+        </section>
+    </main>
+
+    <script type="module" src="./usuarios.ts"></script>
+</body>
+
+</html>

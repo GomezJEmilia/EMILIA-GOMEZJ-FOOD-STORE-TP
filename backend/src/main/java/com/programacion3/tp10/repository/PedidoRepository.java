@@ -13,4 +13,6 @@ public interface PedidoRepository
     List<Pedido> findByEliminadoFalse();
 
     Optional<Pedido> findByIdAndEliminadoFalse(Long id);
+
+    List<Pedido> findByUsuarioIdAndEliminadoFalseOrderByIdDesc(Long usuarioId);
 }

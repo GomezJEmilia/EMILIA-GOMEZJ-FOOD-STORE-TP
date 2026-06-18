@@ -1,16 +1,11 @@
-import { PRODUCTS } from "../../../data/data";
-import { addToCart } from "../../../utils/cart";
+import { obtenerProductoPorId } from "../../../services/producto.service";
+import type { Product } from "../../../types/Product";
+import { addToCart, getCartTotalQuantity } from "../../../utils/cart";
+import { getProductImageSrc } from "../../../utils/productImages";
 
 const params = new URLSearchParams(window.location.search);
 
 const id = Number(params.get("id"));
-
-const producto = PRODUCTS.find(p => p.id === id);
-
-if (!producto) {
-    alert("Producto no encontrado");
-    window.location.href = "../home/home.html";
-}
 
 const imagen =
     document.getElementById("producto-imagen") as HTMLImageElement;
@@ -39,11 +34,31 @@ const btnRestar =
 const btnAgregar =
     document.getElementById("btn-agregar") as HTMLButtonElement;
 
+const detalleStatus =
+    document.getElementById("detalle-status") as HTMLParagraphElement;
+
 let cantidad = 1;
+let producto: Product | null = null;
 
-if (producto) {
+type FeedbackType = "success" | "error" | "warning" | "neutral";
 
-    imagen.src = `/src/assets/${producto.imagen}`;
+const updateCartBadge = () => {
+    const cartCount = document.getElementById("cart-count");
+
+    if (cartCount) {
+        cartCount.textContent = getCartTotalQuantity().toString();
+    }
+};
+
+const setStatus = (message: string, type: FeedbackType = "neutral") => {
+    detalleStatus.textContent = message;
+    detalleStatus.className = `admin-status feedback feedback--${type}`;
+};
+
+const renderProducto = (producto: Product) => {
+    const disponibleParaVenta = producto.disponible && producto.stock > 0;
+
+    imagen.src = getProductImageSrc(producto.imagen);
     imagen.alt = producto.nombre;
 
     nombre.textContent = producto.nombre;
@@ -52,10 +67,34 @@ if (producto) {
 
     descripcion.textContent = producto.descripcion;
 
-    disponible.textContent = producto.disponible
+    disponible.textContent = disponibleParaVenta
         ? `Disponible | Stock: ${producto.stock}`
         : "No disponible";
-}
+    disponible.classList.toggle("detalle__stock--unavailable", !disponibleParaVenta);
+
+    btnAgregar.disabled = !disponibleParaVenta;
+    btnAgregar.textContent = disponibleParaVenta
+        ? "Agregar al carrito"
+        : "No disponible";
+    btnSumar.disabled = !disponibleParaVenta;
+    btnRestar.disabled = !disponibleParaVenta;
+};
+
+const cargarProducto = async () => {
+    if (!id) {
+        setStatus("Producto no encontrado. Redirigiendo al catálogo...", "error");
+        window.location.href = "../home/home.html";
+        return;
+    }
+
+    try {
+        producto = await obtenerProductoPorId(id);
+        renderProducto(producto);
+    } catch {
+        setStatus("No pudimos cargar el producto. Redirigiendo al catálogo...", "error");
+        window.location.href = "../home/home.html";
+    }
+};
 
 btnSumar.addEventListener("click", () => {
 
@@ -81,10 +120,19 @@ btnAgregar.addEventListener("click", () => {
 
     if (!producto) return;
 
+    if (!producto.disponible || producto.stock <= 0) {
+        setStatus("Este producto no está disponible para la venta", "warning");
+        return;
+    }
+
     for (let i = 0; i < cantidad; i++) {
         addToCart(producto);
     }
 
-    alert("Producto agregado al carrito");
+    updateCartBadge();
+    setStatus("Producto agregado al carrito", "success");
 
 });
+
+updateCartBadge();
+cargarProducto();

@@ -19,11 +19,29 @@ public class CategoriaService {
 
     public CategoriaDto crear(CategoriaCreate dto) {
 
-        if (categoriaRepository.existsByNombreIgnoreCase(dto.nombre())) {
+        if (categoriaRepository
+                .existsByNombreIgnoreCaseAndEliminadoFalse(dto.nombre())) {
 
             throw new IllegalArgumentException(
-                    "Ya existe una categoría con ese nombre"
+                    "Ya existe una categoría activa con ese nombre"
             );
+        }
+
+        Categoria categoriaEliminada =
+                categoriaRepository
+                        .findByNombreIgnoreCaseAndEliminadoTrue(dto.nombre())
+                        .orElse(null);
+
+        if (categoriaEliminada != null) {
+
+            categoriaEliminada.setNombre(dto.nombre());
+            categoriaEliminada.setDescripcion(dto.descripcion());
+            categoriaEliminada.setEliminado(false);
+
+            categoriaEliminada =
+                    categoriaRepository.save(categoriaEliminada);
+
+            return CategoriaDto.toDto(categoriaEliminada);
         }
 
         Categoria categoria = dto.toEntity();

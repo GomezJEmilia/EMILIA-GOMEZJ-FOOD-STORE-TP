@@ -20,12 +20,23 @@ public class ProductoService {
     private final ProductoRepository productoRepository;
     private final CategoriaRepository categoriaRepository;
 
+    private boolean resolverDisponible(Integer stock, Boolean disponible) {
+
+        if (stock != null && stock <= 0) {
+
+            return false;
+        }
+
+        return disponible != null ? disponible : stock != null && stock > 0;
+    }
+
     public ProductoDto crear(ProductoCreate dto) {
 
-        if (productoRepository.existsByNombreIgnoreCase(dto.nombre())) {
+        if (productoRepository
+                .existsByNombreIgnoreCaseAndEliminadoFalse(dto.nombre())) {
 
             throw new IllegalArgumentException(
-                    "Ya existe un producto con ese nombre"
+                    "Ya existe un producto activo con ese nombre"
             );
         }
 
@@ -37,10 +48,34 @@ public class ProductoService {
                                         "Categoría no encontrada"
                                 ));
 
+        Producto productoEliminado =
+                productoRepository
+                        .findByNombreIgnoreCaseAndEliminadoTrue(dto.nombre())
+                        .orElse(null);
+
+        if (productoEliminado != null) {
+
+            productoEliminado.setNombre(dto.nombre());
+            productoEliminado.setPrecio(dto.precio());
+            productoEliminado.setDescripcion(dto.descripcion());
+            productoEliminado.setStock(dto.stock());
+            productoEliminado.setImagen(dto.imagen());
+            productoEliminado.setCategoria(categoria);
+            productoEliminado.setDisponible(
+                    resolverDisponible(dto.stock(), dto.disponible())
+            );
+            productoEliminado.setEliminado(false);
+
+            productoEliminado =
+                    productoRepository.save(productoEliminado);
+
+            return ProductoDto.toDto(productoEliminado);
+        }
+
         Producto producto = dto.toEntity(categoria);
 
         producto.setDisponible(
-                producto.getStock() > 0
+                resolverDisponible(dto.stock(), dto.disponible())
         );
 
         producto = productoRepository.save(producto);
@@ -106,9 +141,10 @@ public class ProductoService {
 
         dto.applyTo(producto, categoria);
 
-        producto.setDisponible(
-                producto.getStock() > 0
-        );
+        if (producto.getStock() <= 0) {
+
+            producto.setDisponible(false);
+        }
 
         producto = productoRepository.save(producto);
 

@@ -1,99 +1,127 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Food Store</title>
+    <title>Dashboard Admin | Food Store</title>
+    <link rel="stylesheet" href="/src/styles/style.css">
 </head>
 
 <body>
-    <section>
-        <h2>Gestión de productos</h2>
-        <button>+ Nuevo producto</button>
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Imagen</th>
-                    <th>Nombre</th>
-                    <th>Categoría</th>
-                    <th>Precio</th>
-                    <th>Stock</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td><img src="/Assets/hamburguesa.jpg" alt="Hamburguesa onion"></td>
-                    <td>Hamburguesa onion</td>
-                    <td>Hamburguesas</td>
-                    <td>$15500</td>
-                    <td>18</td>
-                    <td><a href="">Editar</a> / <a href="">Eliminar</a></td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td><img src="/Assets/pizza.jpg" alt="Pizza Margarita"></td>
-                    <td>Pizza Margarita</td>
-                    <td>Pizzas</td>
-                    <td>$18000</td>
-                    <td>13</td>
-                    <td><a href="">Editar</a> / <a href="">Eliminar</a></td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td><img src="/Assets/papas con chedar.jpg" alt="Papas con cheddar"></td>
-                    <td>Papas con cheddar</td>
-                    <td>Papas fritas</td>
-                    <td>$10650</td>
-                    <td>20</td>
-                    <td><a href="">Editar</a> / <a href="">Eliminar</a></td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-    <hr>
-    <section>
-        <details open="open">
-            <hr>
-            <summary>Agregar producto rápido</summary>
-            <form action="" method="">
-                <label for="nombre_producto_nuevo">Nombre del producto: <br></label>
-                <input type="text" id="nombre_producto_nuevo" placeholder="Ej.'Lomo completo'" required>
-                <br>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__left">Food Store Admin</div>
+            <ul class="nav__list">
+                <li><a class="nav__link nav__link--active" href="./home.html">Dashboard</a></li>
+                <li><a class="nav__link" href="../pedidos/pedidos.html">Pedidos</a></li>
+                <li><a class="nav__link" href="../productos/productos.html">Productos</a></li>
+                <li><a class="nav__link" href="../categorias/categorias.html">Categorías</a></li>
+                <li><a class="nav__link" href="../usuarios/usuarios.html">Usuarios</a></li>
+                <li><a class="nav__link" href="/src/pages/client/home/home.html">Ver Tienda</a></li>
+            </ul>
+            <div class="nav__right">
+                <span id="admin-user"></span>
+                <button id="logoutButton" class="button button--secondary">Cerrar Sesión</button>
+            </div>
+        </nav>
+    </header>
 
-                <label for="precio_prod_nuevo">Precio: <br></label>
-                <input type="number" id="precio_prod_nuevo" placeholder="Ej.'$9000'" required>
-                <br>
+    <main class="admin-dashboard">
+        <section class="admin-hero">
+            <div>
+                <p class="admin-hero__label">Panel administrativo</p>
+                <h1>Resumen del negocio</h1>
+            </div>
+            <p id="admin-status" class="admin-status">Cargando métricas...</p>
+        </section>
 
-                <label for="stock_producto_nuevo">Stock inicial: <br></label>
-                <input type="number" id="stock_producto_nuevo" placeholder="Ej.'100'" required>
-                <br>
+        <section id="metricas" class="admin-metrics" aria-label="Métricas administrativas">
+            <article class="metric-card">
+                <span class="metric-card__label">Productos</span>
+                <strong id="metric-productos">0</strong>
+                <small id="metric-productos-detalle">Activos en catálogo</small>
+            </article>
 
-                <label for="categroria_prod_nuevo">Categoría: <br></label>
-                <select name="categoria" id="categroria_prod_nuevo">
-                    <option value="Seleccione">Seleccione una opción</option>
-                    <option value="Hamburguesas">Hamburguesas</option>
-                    <option value="Empanadas">Empanadas</option>
-                    <option value="Pizzas">Pizzas</option>
-                </select>
-                <br>
+            <article class="metric-card">
+                <span class="metric-card__label">Categorías</span>
+                <strong id="metric-categorias">0</strong>
+                <small>Disponibles para filtros</small>
+            </article>
 
-                <label for="descripcion_prod_nuevo">Descripción: <br></label>
-                <textarea name="descripcion" id="descripcion_prod_nuevo" cols="30"
-                    rows="3">Ingrese los ingredientes...</textarea>
-                <br>
+            <article class="metric-card">
+                <span class="metric-card__label">Pedidos</span>
+                <strong id="metric-pedidos">0</strong>
+                <small id="metric-pedidos-detalle">0 pendientes</small>
+            </article>
 
-                <button type="submit">Guardar producto</button>
-            </form>
-        </details>
-    </section>
-    <hr>
-    <button id="logoutButton">Logout</button>
+            <article class="metric-card">
+                <span class="metric-card__label">Ventas</span>
+                <strong id="metric-ventas">$0</strong>
+                <small id="metric-ticket">Ticket promedio $0</small>
+            </article>
+
+            <article class="metric-card">
+                <span class="metric-card__label">Clientes</span>
+                <strong id="metric-clientes">0</strong>
+                <small id="metric-usuarios-detalle">0 usuarios totales</small>
+            </article>
+
+            <article class="metric-card">
+                <span class="metric-card__label">Stock crítico</span>
+                <strong id="metric-stock">0</strong>
+                <small>Productos con 5 unidades o menos</small>
+            </article>
+        </section>
+
+        <section class="admin-grid">
+            <article id="pedidos-recientes" class="admin-panel">
+                <div class="admin-panel__header">
+                    <h2>Pedidos recientes</h2>
+                    <span id="metric-confirmados" class="admin-pill">0 confirmados</span>
+                </div>
+                <div id="pedidos-recientes-lista" class="admin-list"></div>
+            </article>
+
+            <article id="stock-productos" class="admin-panel">
+                <div class="admin-panel__header">
+                    <h2>Stock bajo</h2>
+                    <span class="admin-pill">Mínimo 5</span>
+                </div>
+                <div id="stock-bajo-lista" class="admin-list"></div>
+            </article>
+        </section>
+
+        <section id="resumen-catalogo" class="admin-panel">
+            <div class="admin-panel__header">
+                <h2>Accesos rápidos</h2>
+            </div>
+            <div class="quick-actions">
+                <a class="quick-action" href="../pedidos/pedidos.html">
+                    <strong>Gestionar pedidos</strong>
+                    <span id="quick-pedidos">0 pendientes</span>
+                </a>
+                <a class="quick-action" href="../productos/productos.html">
+                    <strong>Gestionar productos</strong>
+                    <span>Alta, edición y baja</span>
+                </a>
+                <a class="quick-action" href="../categorias/categorias.html">
+                    <strong>Gestionar categorías</strong>
+                    <span>Alta, edición y baja</span>
+                </a>
+                <a class="quick-action" href="../usuarios/usuarios.html">
+                    <strong>Gestionar usuarios</strong>
+                    <span>Alta, edición y baja</span>
+                </a>
+                <a class="quick-action" href="/src/pages/client/home/home.html">
+                    <strong>Ver tienda</strong>
+                    <span>Catálogo público</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
     <script type="module" src="./home.ts"></script>
 </body>
-
 
 </html>

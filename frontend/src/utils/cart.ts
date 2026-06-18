@@ -6,7 +6,6 @@ const getCartKey = (): string => {
   const user = getCurrentUser();
 
  if (!user || !user.id) {
-    console.warn("⚠️ Usuario no encontrado, usando cart_guest");
     return "cart_guest";
   }
 
@@ -18,6 +17,9 @@ export const getCart = (): CartItem[] => {
   const cart = localStorage.getItem(key);
   return cart ? JSON.parse(cart) : [];
 }; 
+
+export const getCartTotalQuantity = (): number =>
+  getCart().reduce((total, item) => total + item.cantidad, 0);
 
 export const saveCart = (cart: CartItem[]): void => {
   const key = getCartKey();

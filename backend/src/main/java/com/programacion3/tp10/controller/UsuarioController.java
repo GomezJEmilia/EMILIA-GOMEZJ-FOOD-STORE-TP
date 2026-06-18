@@ -3,11 +3,13 @@ package com.programacion3.tp10.controller;
 import com.programacion3.tp10.dto.usuario.UsuarioCreate;
 import com.programacion3.tp10.dto.usuario.UsuarioDto;
 import com.programacion3.tp10.dto.usuario.UsuarioEdit;
+import com.programacion3.tp10.dto.usuario.UsuarioLogin;
 import com.programacion3.tp10.service.UsuarioService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,6 +26,7 @@ public class UsuarioController {
     private final UsuarioService usuarioService;
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     @Operation(
             summary = "Crear usuario",
             description = "Registra un nuevo usuario"
@@ -32,6 +35,17 @@ public class UsuarioController {
             @RequestBody @Valid UsuarioCreate dto) {
 
         return usuarioService.crear(dto);
+    }
+
+    @PostMapping("/login")
+    @Operation(
+            summary = "Iniciar sesion",
+            description = "Valida credenciales de un usuario activo"
+    )
+    public UsuarioDto login(
+            @RequestBody @Valid UsuarioLogin dto) {
+
+        return usuarioService.login(dto);
     }
 
     @GetMapping
@@ -79,6 +93,7 @@ public class UsuarioController {
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(
             summary = "Eliminar usuario",
             description = "Realiza una baja lógica del usuario"

@@ -63,7 +63,7 @@ public class DetallePedidoService {
     public DetallePedidoDto buscarPorId(Long id) {
 
         return detallePedidoRepository
-                .findById(id)
+                .findByIdAndEliminadoFalse(id)
                 .map(DetallePedidoDto::toDto)
                 .orElseThrow(() ->
                         new EntityNotFoundException(
@@ -74,7 +74,7 @@ public class DetallePedidoService {
     public List<DetallePedidoDto> listar() {
 
         return detallePedidoRepository
-                .findAll()
+                .findByEliminadoFalse()
                 .stream()
                 .map(DetallePedidoDto::toDto)
                 .toList();
@@ -82,13 +82,16 @@ public class DetallePedidoService {
 
     public void eliminar(Long id) {
 
-        if (!detallePedidoRepository.existsById(id)) {
+        var detalle =
+                detallePedidoRepository
+                        .findByIdAndEliminadoFalse(id)
+                        .orElseThrow(() ->
+                                new EntityNotFoundException(
+                                        "Detalle no encontrado"
+                                ));
 
-            throw new EntityNotFoundException(
-                    "Detalle no encontrado"
-            );
-        }
+        detalle.setEliminado(true);
 
-        detallePedidoRepository.deleteById(id);
+        detallePedidoRepository.save(detalle);
     }
 }

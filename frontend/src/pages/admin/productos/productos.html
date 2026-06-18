@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de productos | Food Store</title>
+    <link rel="stylesheet" href="/src/styles/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a class="nav__left" href="../home/home.html">Food Store Admin</a>
+            <ul class="nav__list">
+                <li><a class="nav__link" href="../home/home.html">Dashboard</a></li>
+                <li><a class="nav__link" href="../pedidos/pedidos.html">Pedidos</a></li>
+                <li><a class="nav__link nav__link--active" href="./productos.html">Productos</a></li>
+                <li><a class="nav__link" href="../categorias/categorias.html">Categorías</a></li>
+                <li><a class="nav__link" href="../usuarios/usuarios.html">Usuarios</a></li>
+                <li><a class="nav__link" href="/src/pages/client/home/home.html">Ver Tienda</a></li>
+            </ul>
+            <div class="nav__right">
+                <span id="admin-user"></span>
+                <button id="logoutButton" class="button button--secondary">Cerrar Sesión</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-dashboard">
+        <section class="admin-hero">
+            <div>
+                <p class="admin-hero__label">Gestión administrativa</p>
+                <h1>Productos</h1>
+            </div>
+            <p id="producto-status" class="admin-status">Cargando productos...</p>
+        </section>
+
+        <section class="admin-grid admin-grid--form">
+            <article class="admin-panel">
+                <div class="admin-panel__header">
+                    <h2 id="form-title">Nuevo producto</h2>
+                </div>
+
+                <form id="producto-form" class="admin-form">
+                    <input type="hidden" id="producto-id">
+
+                    <label class="formulario__grupo" for="producto-nombre">
+                        <span class="formulario__label">Nombre</span>
+                        <input
+                            id="producto-nombre"
+                            class="formulario__input"
+                            type="text"
+                            maxlength="50"
+                            required
+                        >
+                    </label>
+
+                    <label class="formulario__grupo" for="producto-descripcion">
+                        <span class="formulario__label">Descripción</span>
+                        <textarea
+                            id="producto-descripcion"
+                            class="formulario__input admin-form__textarea"
+                            maxlength="255"
+                            rows="4"
+                            required
+                        ></textarea>
+                    </label>
+
+                    <div class="admin-form__row">
+                        <label class="formulario__grupo" for="producto-precio">
+                            <span class="formulario__label">Precio</span>
+                            <input
+                                id="producto-precio"
+                                class="formulario__input"
+                                type="number"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+                        </label>
+
+                        <label class="formulario__grupo" for="producto-stock">
+                            <span class="formulario__label">Stock</span>
+                            <input
+                                id="producto-stock"
+                                class="formulario__input"
+                                type="number"
+                                min="0"
+                                step="1"
+                                required
+                            >
+                        </label>
+                    </div>
+
+                    <label class="formulario__grupo" for="producto-disponible">
+                        <span class="formulario__label">Disponibilidad</span>
+                        <span>
+                            <input
+                                id="producto-disponible"
+                                type="checkbox"
+                                checked
+                            >
+                            Disponible para la venta
+                        </span>
+                    </label>
+
+                    <label class="formulario__grupo" for="producto-imagen">
+                        <span class="formulario__label">Imagen</span>
+                        <input
+                            id="producto-imagen"
+                            class="formulario__input"
+                            type="text"
+                            placeholder="hamburguesa.jpg"
+                            required
+                        >
+                    </label>
+
+                    <label class="formulario__grupo" for="producto-categoria">
+                        <span class="formulario__label">Categoría</span>
+                        <select id="producto-categoria" class="formulario__input" required>
+                            <option value="">Seleccioná una categoría</option>
+                        </select>
+                    </label>
+
+                    <div class="admin-actions">
+                        <button type="submit" class="button button--primary">Guardar</button>
+                        <button id="cancel-edit" type="button" class="button button--secondary">Cancelar</button>
+                    </div>
+                </form>
+            </article>
+
+            <article class="admin-panel">
+                <div class="admin-panel__header">
+                    <h2>Resumen</h2>
+                    <span id="productos-count" class="admin-pill">0 productos</span>
+                </div>
+                <div class="admin-list">
+                    <div class="admin-list__item">
+                        <span>Con stock</span>
+                        <strong id="productos-stock-count">0</strong>
+                    </div>
+                    <div class="admin-list__item">
+                        <span>Sin stock</span>
+                        <strong id="productos-sin-stock-count">0</strong>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="admin-panel">
+            <div class="admin-panel__header">
+                <h2>Listado de productos</h2>
+            </div>
+
+            <div id="productos-lista" class="admin-table-wrap"></div>
+        </section>
+    </main>
+
+    <script type="module" src="./productos.ts"></script>
+</body>
+
+</html>
