@@ -1,302 +1,351 @@
-# TASK: Tests unitarios e integración del backend
+# TASK: README final de entrega
 
 ## Objetivo
 
-Agregar una suite de tests backend que cubra los flujos principales del TPI Food Store, incluyendo tests unitarios de services, tests de integración de endpoints y reporte de cobertura.
+Crear el README final del proyecto Food Store para la entrega del TPI, dejando una única documentación principal en la raíz del repositorio.
 
-La task debe ser backend-only.
-
----
-
-## Contexto
-
-La consigna del TPI incluye como condición de completado:
-
-* tests unitarios;
-* tests de integración para endpoints;
-* que todos los tests pasen exitosamente;
-* cobertura esperada >= 80%.
-
-El backend ya está funcionalmente avanzado y no se deben agregar nuevas funcionalidades. Esta task busca validar lo existente.
+La task debe ser de documentación solamente.
 
 ---
 
-## Objetivo práctico
+## Decisión de documentación
 
-Implementar una suite de tests realista y defendible para entrega, priorizando:
+Mantener un único README principal:
 
-1. reglas de negocio críticas;
-2. endpoints principales;
-3. validaciones;
-4. soft delete;
-5. login/registro;
-6. checkout, stock y disponibilidad.
+```text
+README.md
+```
 
----
+Eliminar README desactualizados de subcarpetas si existen:
 
-## Alcance permitido
+```text
+frontend/README.md
+backend/README.md
+```
 
-Backend solamente.
+Motivo:
 
-Archivos probables:
-
-* `backend/build.gradle`
-* `backend/src/test/java/...`
-* `backend/src/test/resources/application-test.properties`, si hace falta
-* clases de test nuevas para services
-* clases de test nuevas para controllers/endpoints
-
-Se permite agregar configuración de JaCoCo en Gradle para reporte de cobertura.
+* evitar instrucciones contradictorias;
+* evitar referencias desactualizadas;
+* facilitar la revisión del docente;
+* centralizar instalación, ejecución, credenciales, tests, Swagger, video y PDF.
 
 ---
 
-## Fuera de alcance
+## Contexto del proyecto
 
-No modificar frontend.
+Food Store es una aplicación full stack de ecommerce de comidas desarrollada para el Trabajo Integrador de Programación III.
 
-No modificar:
+Stack actual:
 
-* controllers productivos salvo bug real detectado;
-* services productivos salvo bug real detectado;
-* entities productivas salvo bug real detectado;
-* DTOs productivos salvo bug real detectado;
-* endpoints;
-* rutas;
-* CORS;
-* BCrypt salvo ajuste mínimo estrictamente necesario para test;
-* data.sql salvo que bloquee tests y se justifique;
-* lógica de negocio ya cerrada.
+### Backend
 
-No implementar:
+* Java 21
+* Spring Boot 3.4.12
+* Spring Web
+* Spring Data JPA / Hibernate
+* H2 Database
+* Bean Validation
+* Springdoc OpenAPI / Swagger
+* BCrypt para contraseñas
+* JaCoCo para cobertura
+* JUnit 5, Mockito, MockMvc para tests
 
-* JWT;
-* Spring Security completo;
-* Testcontainers;
-* Docker;
-* base de datos externa;
-* refactor grande.
+### Frontend
+
+* Vite
+* TypeScript
+* HTML
+* CSS
+* LocalStorage para sesión/carrito
+* Sin React
 
 ---
 
-## Estrategia de testing
+## Contenido requerido del README raíz
 
-### 1. Configuración de tests
+Actualizar `README.md` para que incluya, como mínimo:
 
-Usar herramientas ya disponibles por Spring Boot Starter Test:
+### 1. Título
 
-* JUnit 5;
-* AssertJ;
-* Mockito;
-* Spring Boot Test;
-* MockMvc;
-* H2 para integración.
+```text
+Food Store - Trabajo Integrador Programación III
+```
 
-Agregar JaCoCo con el plugin Gradle si no está configurado.
+### 2. Descripción breve
 
-Objetivo:
+Explicar que es una app full stack de ecommerce de comidas con área cliente y panel administrador.
+
+### 3. Funcionalidades principales
+
+Separar por rol.
+
+#### Cliente / Usuario
+
+* registro;
+* login;
+* catálogo;
+* búsqueda;
+* filtro por categorías;
+* ordenamiento;
+* detalle de producto;
+* carrito persistente en localStorage;
+* checkout;
+* confirmación de compra;
+* historial de pedidos;
+* detalle de pedido;
+* visualización de estado de pedido.
+
+#### Administrador
+
+* dashboard;
+* gestión de productos;
+* gestión de categorías;
+* gestión de usuarios;
+* gestión de pedidos;
+* cambio de estado de pedidos;
+* control de stock;
+* control de disponibilidad de productos;
+* acceso para ver la tienda.
+
+### 4. Tecnologías utilizadas
+
+Separar backend, frontend, base de datos, documentación y testing.
+
+### 5. Requisitos previos
+
+Indicar:
+
+* Java 21;
+* Node.js;
+* npm;
+* Gradle Wrapper incluido.
+
+No exigir Gradle instalado globalmente.
+
+### 6. Cómo ejecutar el backend
+
+Comandos Windows:
 
 ```bash
-./gradlew clean test jacocoTestReport
+cd backend
+.\gradlew.bat bootRun
 ```
 
-Si es viable, agregar también:
+Comandos Linux/Mac:
 
 ```bash
-./gradlew jacocoTestCoverageVerification
+cd backend
+./gradlew bootRun
 ```
 
-con umbral razonable. Si el 80% global no se alcanza por estructura actual del proyecto, reportarlo claramente y dejar el reporte generado.
+Indicar URL:
 
----
-
-### 2. Tests unitarios de services
-
-Crear tests unitarios con Mockito donde tenga sentido.
-
-Prioridad:
-
-#### CategoriaServiceTest
-
-Cubrir:
-
-* crear categoría válida;
-* listar solo categorías no eliminadas si el service lo maneja;
-* obtener por ID existente;
-* error cuando no existe;
-* soft delete.
-
-#### ProductoServiceTest
-
-Cubrir:
-
-* crear producto válido;
-* crear producto con stock 0 fuerza disponible false;
-* crear producto con stock positivo y disponible false respeta false;
-* actualizar producto;
-* actualizar stock 0 fuerza disponible false;
-* error con categoría inexistente;
-* soft delete.
-
-#### UsuarioServiceTest
-
-Cubrir:
-
-* crear usuario hashea password;
-* registro público fuerza rol USUARIO;
-* login correcto con BCrypt;
-* login incorrecto falla;
-* no exponer password en DTO si aplica en mapper/service;
-* email duplicado/reactivación si existe esa lógica.
-
-#### PedidoServiceTest
-
-Cubrir checkout:
-
-* checkout exitoso crea pedido con detalles;
-* calcula total;
-* descuenta stock;
-* si stock queda 0, producto queda no disponible;
-* rechaza producto sin stock suficiente;
-* rechaza producto no disponible;
-* rechaza carrito vacío;
-* operación transaccional/no deja descuentos parciales si falla, si es testeable sin mucho riesgo.
-
----
-
-### 3. Tests de integración de endpoints
-
-Usar `@SpringBootTest` + `@AutoConfigureMockMvc` o `@WebMvcTest` si encaja mejor.
-
-Preferencia: `@SpringBootTest` + `MockMvc` con H2 en memoria para validar endpoint + service + repository.
-
-Crear un perfil `test` si hace falta:
-
-```properties
-spring.datasource.url=jdbc:h2:mem:foodstore_test;DB_CLOSE_DELAY=-1;MODE=LEGACY
-spring.jpa.hibernate.ddl-auto=create-drop
-spring.sql.init.mode=never
+```text
+http://localhost:8080
 ```
 
-Si los tests necesitan datos, crearlos desde el test, no depender de la base persistente local.
+### 7. Cómo ejecutar el frontend
 
-Endpoints prioritarios:
+Comandos:
 
-#### CategoriaControllerIntegrationTest
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-Cubrir:
+Indicar URL habitual:
 
-* `POST /categorias` válido retorna 201;
-* `POST /categorias` inválido retorna 400;
-* `GET /categorias` retorna 200;
-* `GET /categorias/{id}` existente retorna 200;
-* `GET /categorias/{id}` inexistente retorna 404;
-* `DELETE /categorias/{id}` retorna 204 y luego no aparece.
+```text
+http://localhost:5173
+```
 
-#### ProductoControllerIntegrationTest
+### 8. Swagger / documentación API
 
-Cubrir:
+Indicar:
 
-* `POST /productos` válido retorna 201;
-* validaciones de precio/stock/nombre si existen;
-* `GET /productos` retorna 200;
-* `GET /productos/{id}` retorna 200;
-* `PUT /productos/{id}` actualiza;
-* producto con stock 0 queda no disponible;
-* `DELETE /productos/{id}` retorna 204.
+```text
+http://localhost:8080/swagger-ui/index.html
+```
 
-#### UsuarioControllerIntegrationTest
+### 9. H2 Console
 
-Cubrir:
+Indicar si está habilitada:
 
-* `POST /usuarios` registra cliente y retorna 201;
-* respuesta no contiene password;
-* password queda hasheada indirectamente validando login;
-* login correcto retorna 200;
-* login incorrecto retorna error;
-* registro no permite crear ADMIN desde request, si el endpoint recibe rol.
+```text
+http://localhost:8080/h2-console
+```
 
-#### PedidoControllerIntegrationTest
+Agregar datos de conexión según `application.properties`.
 
-Cubrir:
+No inventar credenciales. Leerlas del archivo real.
 
-* checkout exitoso retorna 201;
-* pedido queda con detalles;
-* stock se descuenta;
-* checkout con stock insuficiente retorna error;
-* checkout con producto no disponible retorna error;
-* listar pedidos retorna 200;
-* actualizar estado de pedido funciona si existe endpoint.
+### 10. Credenciales demo
+
+Agregar credenciales demo reales del proyecto:
+
+```text
+Administrador:
+Email: admin@foodstore.com
+Contraseña: Admin123
+
+Cliente:
+Email: cliente@foodstore.com
+Contraseña: Cliente123
+```
+
+Verificar que coincidan con `data.sql`.
+
+### 11. Tests y cobertura
+
+Incluir:
+
+* cómo correr tests;
+* cómo generar reporte JaCoCo;
+* cobertura obtenida.
+
+Comandos Windows:
+
+```bash
+cd backend
+.\gradlew.bat clean test jacocoTestReport jacocoTestCoverageVerification
+```
+
+Comandos Linux/Mac:
+
+```bash
+cd backend
+./gradlew clean test jacocoTestReport jacocoTestCoverageVerification
+```
+
+Mencionar:
+
+* 61 tests;
+* 0 failures;
+* 0 errors;
+* cobertura de líneas 87,88%;
+* umbral JaCoCo de líneas >= 80%;
+* reporte HTML en:
+
+```text
+backend/build/reports/jacoco/test/html/index.html
+```
+
+También aclarar que branch coverage quedó como métrica informativa.
+
+### 12. Estructura del proyecto
+
+Mostrar una estructura breve:
+
+```text
+FoodStore/
+├── backend/
+├── frontend/
+├── docs/
+├── README.md
+└── ...
+```
+
+No listar `node_modules`, `build`, `dist`, `.gradle` ni carpetas generadas como parte del proyecto.
+
+### 13. Documento PDF
+
+Agregar sección:
+
+```text
+Documento académico/técnico
+```
+
+Con placeholder si todavía no existe:
+
+```text
+El documento PDF de entrega se encuentra en: docs/FoodStore_TPI_Documentacion.pdf
+```
+
+Si todavía no está creado, dejar marcado como pendiente claro:
+
+```text
+Pendiente de incorporar antes de la entrega final.
+```
+
+### 14. Video demo
+
+Agregar sección:
+
+```text
+Video demostrativo
+```
+
+Con placeholder:
+
+```text
+Link al video demo: [pendiente de agregar]
+```
+
+### 15. Notas de entrega
+
+Agregar aclaración:
+
+* no incluir `node_modules`;
+* no incluir `frontend/dist`;
+* no incluir `backend/build`;
+* no incluir `backend/.gradle`;
+* no incluir base local persistente `backend/data`;
+* el proyecto debe levantarse instalando dependencias y ejecutando backend/frontend.
+
+### 16. Autoría
+
+Agregar:
+
+```text
+Desarrollado por Emilia Gómez Juárez
+Trabajo Parcial / Trabajo Integrador - Programación III
+Año 2026
+```
+
+Ajustar nombre/año si en el proyecto figura distinto.
 
 ---
 
 ## Reglas de implementación
 
-* Primero analizar estructura real del backend.
-* No modificar código productivo salvo bug real y con explicación.
-* Mantener tests simples y legibles.
-* No testear detalles internos innecesarios.
-* No depender de orden de ejecución.
-* No depender de la base H2 persistente local.
-* No usar datos de `backend/data`.
-* No instalar dependencias pesadas.
-* No usar Testcontainers.
-* No cambiar endpoints para que pasen tests.
-* Los tests deben validar el comportamiento real actual.
+* Documentación solamente.
+* No tocar código backend.
+* No tocar código frontend.
+* No tocar tests.
+* No tocar configuración de Gradle salvo que no sea documentación.
+* No tocar package.json.
+* No tocar data.sql.
+* No modificar lógica de negocio.
+* No instalar dependencias.
+* No generar PDF todavía.
+* No crear ZIP todavía.
 
 ---
 
-## Verificación requerida
+## Verificación
 
-Ejecutar:
-
-```bash
-cd backend
-./gradlew clean test
-```
-
-En Windows:
+Después de modificar, revisar:
 
 ```bash
-cd backend
-.\gradlew.bat clean test
+git status --short
 ```
 
-Si se configura JaCoCo:
+Confirmar que solo se modificó:
 
-```bash
-cd backend
-./gradlew clean test jacocoTestReport
+```text
+README.md
 ```
 
-En Windows:
+Y, si se eliminan por estar desactualizados:
 
-```bash
-cd backend
-.\gradlew.bat clean test jacocoTestReport
+```text
+backend/README.md
+frontend/README.md
 ```
 
-Si se configura verificación de cobertura:
-
-```bash
-cd backend
-./gradlew jacocoTestCoverageVerification
-```
-
----
-
-## Reporte esperado al finalizar
-
-Codex debe informar:
-
-* archivos modificados;
-* tests agregados;
-* qué cubre cada test;
-* si agregó JaCoCo;
-* comando ejecutado;
-* resultado de los tests;
-* ubicación del reporte de cobertura;
-* cobertura obtenida si está disponible;
-* cualquier pendiente o limitación.
+No debe haber cambios de código.
 
 ---
 
@@ -304,11 +353,12 @@ Codex debe informar:
 
 La task se considera completa cuando:
 
-* existen tests unitarios reales de services;
-* existen tests de integración reales de endpoints;
-* `clean test` pasa correctamente;
-* se genera reporte de cobertura si se agregó JaCoCo;
-* no se rompió código productivo;
-* no se modificó frontend;
-* no se cambiaron endpoints;
-* no se hizo refactor grande.
+* existe un README raíz final y claro;
+* no quedan README secundarios desactualizados;
+* las instrucciones de backend y frontend son correctas;
+* las credenciales demo están documentadas;
+* Swagger y H2 están documentados;
+* tests y cobertura están documentados;
+* queda lugar para link del video;
+* queda lugar para ubicación del PDF;
+* no se tocó código productivo.
